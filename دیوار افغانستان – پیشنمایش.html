@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.supabase.co; connect-src 'self' https://*.supabase.co blob:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#a62626">
+<meta name="description" content="دیوار افغانستان؛ بازار آنلاین خرید و فروش">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دیوار افغانستان</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f5f5f5; --surface:#ffffff; --text:#2b2b2b; --muted:#6f6f6f; --line:#e4e4e4;
+  --accent:#a62626; --accent-fill:#a62626; --tile:#ececec; --badge:rgba(30,30,30,.78);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161616; --surface:#1f1f1f; --text:#ececec; --muted:#a0a0a0; --line:#333;
+    --accent:#e05a5a; --accent-fill:#b83232; --tile:#2c2c2c; --badge:rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161616; --surface:#1f1f1f; --text:#ececec; --muted:#a0a0a0; --line:#333;
+  --accent:#e05a5a; --accent-fill:#b83232; --tile:#2c2c2c; --badge:rgba(0,0,0,.7);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;background:var(--surface)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+.app{height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto;background:var(--bg)}
+.top{display:flex;align-items:center;gap:10px;padding:12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 12px;color:var(--muted);font-size:15px}
+.search svg{width:20px;height:20px;flex:none}
+.loc{display:flex;align-items:center;gap:4px;flex:none;white-space:nowrap;color:var(--muted);font-size:15px}
+.loc b{color:var(--accent);font-weight:700}
+.loc svg{width:26px;height:26px}
+main{flex:1;min-height:0;overflow-y:auto;background:var(--surface)}
+.ad{display:flex;gap:12px;padding:14px 12px;border-bottom:1px solid var(--line)}
+.ad .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.ad h3{margin:0 0 auto;font-size:15px;font-weight:700;line-height:1.7}
+.ad .meta{color:var(--muted);font-size:13px;line-height:1.8;margin-top:8px}
+.ad .loc2{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad .loc2 em{font-style:normal;color:var(--accent)}
+.thumb{position:relative;flex:none;width:112px;height:112px;border-radius:8px;background:var(--tile);display:flex;align-items:center;justify-content:center;font-size:48px}
+.cnt{position:absolute;top:6px;left:6px;display:flex;align-items:center;gap:4px;background:var(--badge);color:#fff;font-size:12px;padding:2px 7px;border-radius:7px}
+.cnt svg{width:14px;height:14px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 12px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 4px;border:1px solid var(--line);border-radius:10px;font-size:13px;background:var(--bg)}
+.cat span{font-size:30px}
+.soon{padding:60px 20px;text-align:center;color:var(--muted);font-size:15px}
+.body{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+.cat{font:inherit;font-size:12px;color:inherit;cursor:pointer;line-height:1.5;padding:12px 2px}
+.ad{cursor:pointer}
+.sheet{position:absolute;inset:0;background:var(--surface);display:flex;flex-direction:column;animation:zoomin .4s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes open{from{opacity:0}to{opacity:1}}
+.sh{display:flex;align-items:center;gap:6px;padding:10px 8px;border-bottom:1px solid var(--line)}
+.sh h2{margin:0;font-size:16px;font-weight:700}
+.back{border:0;background:none;color:var(--text);padding:6px;cursor:pointer;display:flex}
+.back svg{width:26px;height:26px}
+.sbody{overflow-y:auto}
+.fbar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.fclr{border:1px solid var(--line);background:var(--bg);color:var(--accent);font:inherit;font-size:13px;border-radius:14px;padding:4px 12px;cursor:pointer}
+.cat small{color:var(--muted);font-size:11px}
+.fbar b{flex:1;margin:0 4px;font-weight:700}
+.fback{border:0;background:none;color:var(--text);padding:4px;cursor:pointer;display:flex}
+.fback svg{width:26px;height:26px}
+.top{min-height:68px}
+.adnote{padding:12px 14px 4px;font-size:13px;color:var(--muted);text-align:right}
+:root.adm .adnote::after{content:"حالت مدیر فعال است (۵ بار لمس برای خروج)";display:block;font-size:11px;font-weight:400;color:var(--accent);margin-top:2px}
+:root:not(.adm) .hint,:root:not(.adm) .chg{display:none}
+:root:not(.adm) .slide{cursor:default}
+.ad .loc2 em{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:13px;padding:6px 14px;border-radius:18px;cursor:pointer}
+.chip.on{background:var(--accent-fill);border-color:var(--accent);color:#fff}
+.cats{display:flex;flex-direction:column;gap:0;padding:0}
+.cats .cat{flex-direction:row;justify-content:flex-start;gap:14px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:15px;text-align:right;width:100%;background:var(--surface)}
+.cats .cat span{font-size:26px}
+.cats .cat::after{content:"‹";margin-inline-start:auto;color:var(--muted);font-size:24px}
+nav button.pop svg{animation:k5 .5s ease}
+nav button.pop:nth-child(1) svg{animation-name:k1}
+nav button.pop:nth-child(2) svg{animation-name:k2}
+nav button.pop:nth-child(3) svg{animation-name:k3}
+nav button.pop:nth-child(4) svg{animation-name:k4}
+@keyframes k1{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:none}}
+@keyframes k2{from{transform:rotate(-90deg) scale(.6)}to{transform:none}}
+@keyframes k3{from{transform:rotate(-180deg) scale(.5)}to{transform:none}}
+@keyframes k4{0%,100%{transform:none}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@keyframes k5{0%{transform:scale(.6)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){nav button.pop svg{animation:none!important}}
+.locbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.locbar svg{width:22px;height:22px;color:var(--accent);flex:none}
+.locbar select{flex:1;min-width:0;border:0;background:none;color:var(--text);font:inherit;font-size:15px;font-weight:700}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.pf{padding:14px 14px 28px;display:flex;flex-direction:column;gap:14px}
+.loc select{border:0;background:none;color:var(--accent);font:inherit;font-size:15px;font-weight:700;max-width:112px}
+.loc svg{color:var(--accent)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal img{flex:none;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center}
+.hero{aspect-ratio:4/3;background:var(--tile);display:flex;align-items:center;justify-content:center;font-size:96px}
+.dbody{padding:14px 14px 24px}
+.dt{margin:0 0 6px;font-size:18px;line-height:1.7}
+.dmeta{font-size:13px;color:var(--muted)}
+.dprice{margin:10px 0;font-size:20px;font-weight:700;color:var(--accent)}
+.drow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.drow span:first-child{color:var(--muted)}
+.dh{margin:16px 0 6px;font-size:15px}
+.dd{margin:0;font-size:14px;line-height:1.9}
+.dtip{margin-top:14px;padding:10px 12px;border-radius:8px;background:var(--bg);font-size:12px;color:var(--muted);line-height:1.8}
+.dbtns{display:flex;gap:10px;margin-top:16px}
+.dbtns a,.dbtns button{flex:1;text-align:center;text-decoration:none;font:inherit;font-size:15px;font-weight:700;padding:12px;border-radius:10px;cursor:pointer;border:1px solid var(--accent)}
+.dcall{background:var(--accent-fill);color:#fff}
+.dchat{background:var(--surface);color:var(--accent)}
+.dcall.off{opacity:1}
+.gbtn{border:1px dashed var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:14px;padding:10px;border-radius:8px;cursor:pointer}
+.gst{font-size:12px;color:var(--muted)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:14px;padding:10px 4px;border-radius:8px;cursor:pointer}
+.seg button.on{background:var(--accent-fill);border-color:var(--accent);color:#fff}
+.errbar{position:absolute;top:0;left:0;right:0;z-index:6;background:var(--accent-fill);color:#fff;padding:12px 16px;font-size:14px;font-weight:700;text-align:center;transform:translateY(-110%);animation:drop 3.2s ease forwards;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@keyframes drop{0%{transform:translateY(-110%)}10%{transform:translateY(0)}14%{transform:translateY(-6px)}18%{transform:translateY(0)}86%{transform:translateY(0)}100%{transform:translateY(-110%)}}
+.bad{animation:shake .45s;border-color:var(--accent)!important}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.errbar{animation:none;transform:none}.bad{animation:none}}
+.gwrap{position:relative}
+.gal::-webkit-scrollbar{display:none}
+.gal .hero,.gal img{flex:none;width:100%;aspect-ratio:16/9;scroll-snap-align:center}
+.gal .hero{font-size:72px}
+.gdots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.gdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
+.gdots i.on{background:#fff}
+.sh .sp{flex:1}
+.bm{border:0;background:none;color:var(--text);padding:6px;cursor:pointer;display:flex}
+.bm svg{width:24px;height:24px}
+.bm.on{color:var(--accent)}
+.dbar{margin-top:0;padding:10px 12px;border-top:1px solid var(--line);background:var(--surface)}
+.maplink{display:inline-block;margin-top:8px;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
+.rep{margin-top:18px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:14px;padding:12px;border-radius:10px;width:100%;cursor:pointer}
+.rsn{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.rform{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.rtxt{width:100%;min-height:90px;font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical}
+.cav{flex:none;width:36px;height:36px;border-radius:50%;background:var(--tile);display:flex;align-items:center;justify-content:center;font-weight:700}
+.cinfo{display:flex;flex-direction:column;flex:1;min-width:0}
+.cinfo b{font-size:15px}
+.cinfo span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow{display:flex;gap:12px;align-items:center;padding:14px;border-bottom:1px solid var(--line);cursor:pointer}
+.crow .cav{width:46px;height:46px;font-size:18px}
+.cmid{flex:1;min-width:0}
+.cmid b{display:block;font-size:15px}
+.cmid small{display:block;color:var(--muted);font-size:12px}
+.cmid p{margin:2px 0 0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cside{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:11px;color:var(--muted)}
+.ubadge{background:var(--accent-fill);color:#fff;border-radius:10px;min-width:20px;text-align:center;padding:1px 6px;font-size:12px}
+.cmsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.msg{max-width:78%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.8;word-wrap:break-word}
+.msg.me{align-self:flex-start;background:var(--accent-fill);color:#fff;border-bottom-right-radius:4px}
+.msg.them{align-self:flex-end;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg small{display:block;font-size:10px;opacity:.7;margin-top:2px}
+.msg img{max-width:100%;border-radius:10px;display:block;margin-bottom:4px}
+.typ{display:flex;gap:4px;padding:12px 14px}
+.typ i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typ i:nth-child(2){animation-delay:.2s}
+.typ i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.typ i{animation:none}}
+.cbar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);background:var(--surface)}
+.cbar input[type=text]{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:10px 14px}
+.catt{cursor:pointer;font-size:22px;padding:4px}
+.catt input{display:none}
+.csend{flex:none;border:0;background:var(--accent-fill);color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.csend svg{width:22px;height:22px}
+.popbg{position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;animation:fadein .25s}
+.pop{width:100%;background:var(--surface);border-radius:16px 16px 0 0;padding:18px 16px 22px;display:flex;flex-direction:column;gap:10px;animation:rise .3s ease}
+.pop b{font-size:16px}
+.num{direction:ltr;text-align:center;font-size:20px;font-weight:700;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pop small{color:var(--muted);font-size:12px;text-align:center}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.popbg,.pop{animation:none}}
+.errbar{z-index:9}
+.pbtns{display:flex;gap:10px}
+.pbtns a,.pbtns button{flex:1;text-align:center;text-decoration:none;font:inherit;font-size:15px;font-weight:700;padding:12px;border-radius:10px;cursor:pointer}
+.pcall{background:var(--accent-fill);color:#fff;border:1px solid var(--accent)}
+.pclose{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.sheet.hidebar .dbar{display:none}
+@keyframes zoomin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.login{position:fixed;inset:0;z-index:50;background:var(--surface);display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));animation:zoomin .4s cubic-bezier(.2,.9,.3,1.15) both}
+.login.out{animation:fadeout .3s ease forwards}
+@keyframes fadeout{to{opacity:0;transform:scale(1.04)}}
+.lcard{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px;text-align:center}
+.llogo{font-size:56px}
+.lcard h1{margin:0;font-size:22px}
+.lcard p{margin:0;font-size:14px;color:var(--muted);line-height:1.9}
+.lcard small{font-size:12px;color:var(--muted)}
+.lerr{min-height:18px;font-size:13px;color:var(--accent)}
+.lcode{font:inherit;font-size:26px;letter-spacing:12px;text-align:center;direction:ltr;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.lnk{border:0;background:none;color:var(--accent);font:inherit;font-size:14px;cursor:pointer}
+.tel input{flex:1;min-width:0;font:inherit;font-size:18px;color:var(--text);background:none;padding:12px}
+.search input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-size:15px;color:var(--text)}
+.search input::placeholder{color:var(--muted)}
+.prof{display:flex;align-items:center;gap:14px;padding:18px 14px}
+.pav{width:60px;height:60px;border-radius:50%;background:var(--accent-fill);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex:none}
+.pinfo{display:flex;flex-direction:column;gap:2px}
+.pinfo b{font-size:17px}
+.pinfo span{direction:ltr;text-align:right;font-size:13px;color:var(--muted)}
+.pstats{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pstats div{flex:1;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:2px}
+.pstats b{font-size:18px;color:var(--accent)}
+.pstats span{font-size:12px;color:var(--muted)}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;padding:15px 14px;border:0;border-bottom:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:15px;cursor:pointer;text-align:right}
+.mrow::after{content:"‹";margin-inline-start:auto;color:var(--muted);font-size:22px}
+.mrow.red{color:var(--accent)}
+.mrow.red::after{content:""}
+.mrow span{font-size:20px}
+.trow{display:flex;align-items:center;gap:12px;padding:15px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.trow span{font-size:20px}
+.trow .seg{flex:1;margin-inline-start:auto;max-width:210px}
+.sb{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+.sb button{border:0;background:none;color:var(--text);padding:4px;display:flex;cursor:pointer}
+.sb svg{width:24px;height:24px}
+.del{display:block;margin:-4px 12px 12px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);font:inherit;font-size:12px;border-radius:14px;padding:3px 14px;cursor:pointer}
+.pin{font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.ptxt{margin:0;padding-inline-start:20px;font-size:14px;line-height:2;color:var(--text)}
+.sim{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.sc{flex:none;width:132px;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--surface)}
+.sc .t{aspect-ratio:4/3;background:var(--tile);display:flex;align-items:center;justify-content:center;font-size:36px}
+.sc .t img{width:100%;height:100%;object-fit:cover}
+.sc p{margin:0;padding:6px 8px 2px;font-size:12px;line-height:1.7;max-height:3.6em;overflow:hidden}
+.sc b{display:block;padding:0 8px 8px;font-size:12px;color:var(--accent)}
+.shr{border:0;background:none;color:var(--text);padding:6px;cursor:pointer;display:flex}
+.shr svg{width:22px;height:22px}
+nav button{transition:color .25s}
+nav button.tap svg{animation:tapPop .4s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes tapPop{0%{transform:scale(.7)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){nav button.tap svg{animation:none}}
+nav{overflow:hidden}
+.pav{overflow:hidden}
+.pav img,.eav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.eavw{display:flex;flex-direction:column;align-items:center;gap:8px}
+.eav{width:96px;height:96px;border-radius:50%;background:var(--accent-fill);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;overflow:hidden;cursor:pointer}
+.ebt{display:flex;gap:16px}
+.sh2{padding:14px 14px 6px;font-size:14px;font-weight:700;color:var(--accent)}
+.sw{position:relative;width:46px;height:26px;flex:none;margin-inline-start:auto}
+.sw input{opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:13px;background:var(--line);transition:background .2s;pointer-events:none}
+.sw i::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+i{background:var(--accent-fill)}
+.sw input:checked+i::after{transform:translateX(-20px)}
+.faq{border-bottom:1px solid var(--line);padding:12px 14px}
+.faq summary{cursor:pointer;font-size:14px;font-weight:700;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:left;color:var(--accent);font-size:18px}
+.faq[open] summary::after{content:"−"}
+.faq p{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.9}
+.hintx{font-size:13px;color:var(--muted);padding:10px 0}
+.doc{padding:4px 14px 20px;font-size:14px;line-height:2}
+.doc ul{margin:0 0 8px;padding-inline-start:20px}
+.doc .nt{font-size:12px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:10px}
+.abt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 14px 8px;text-align:center}
+.abt .lg{font-size:56px}
+.abt b{font-size:20px}
+.abt span{font-size:13px;color:var(--muted)}
+.phbox{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.phbox .add,.phbox .pimg{width:100%;height:auto;aspect-ratio:1/1}
+.add.dis{opacity:.5;cursor:default}
+.add.on{border-color:var(--accent);color:var(--accent)}
+.cov{position:absolute;bottom:0;left:0;right:0;background:var(--badge);color:#fff;font-size:11px;text-align:center;padding:2px 0}
+.phint{font-size:12px;color:var(--muted);line-height:1.8}
+.phint b{color:var(--accent)}
+.phbox{grid-template-columns:repeat(2,1fr)}
+.phbox .add,.phbox .pimg{aspect-ratio:4/3}
+.lx{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;border:0;background:none;color:var(--muted);font-size:24px;cursor:pointer}
+.lwhy{background:var(--bg);border-radius:10px;padding:10px 12px;color:var(--text)!important}
+.phbox{display:flex!important;flex-wrap:wrap;gap:8px}
+.phbox>*{flex:0 0 calc(50% - 4px);width:calc(50% - 4px)!important;height:auto!important;aspect-ratio:4/3}
+.sh{padding:2px 6px;gap:4px}
+.back{padding:6px}
+.back svg{width:22px;height:22px}
+.bm,.shr{padding:6px}
+.bm svg{width:22px;height:22px}
+.shr svg{width:20px;height:20px}
+.lchk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);text-align:right;line-height:1.8}
+.lchk input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.lrp{position:absolute;inset:0;background:var(--surface);display:flex;flex-direction:column;animation:zoomin .3s both;padding-top:env(safe-area-inset-top)}
+.lrp .sh b{font-size:16px}
+.lrb{overflow-y:auto}
+.top:not(.t){min-height:0;height:46px;padding:0;gap:0;align-items:stretch}
+.top:not(.t) .search{border:0;border-radius:0;height:100%;padding:0 12px}
+.top:not(.t) .loc{height:100%;padding:0 12px;background:var(--surface);border-right:1px solid var(--line)}
+.top:not(.t) .loc select{height:100%}
+.mapcard{position:relative;display:block;height:130px;border-radius:12px;overflow:hidden;margin-top:8px;text-decoration:none;color:var(--text);border:1px solid var(--line);background-color:var(--tile);background-image:linear-gradient(90deg,rgba(128,128,128,.18) 1px,transparent 1px),linear-gradient(rgba(128,128,128,.18) 1px,transparent 1px),linear-gradient(115deg,transparent 42%,rgba(255,255,255,.7) 42%,rgba(255,255,255,.7) 46%,transparent 46%),linear-gradient(20deg,transparent 58%,rgba(240,200,90,.55) 58%,rgba(240,200,90,.55) 62%,transparent 62%);background-size:24px 24px,24px 24px,100% 100%,100% 100%}
+.mpin{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-size:34px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.mlab{position:absolute;bottom:8px;right:10px;background:var(--surface);padding:3px 10px;border-radius:12px;font-size:12px}
+.mgo{position:absolute;bottom:8px;left:10px;background:var(--accent-fill);color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700}
+nav button,nav button:focus,nav button:active,nav button.on{outline:none!important;box-shadow:none!important;background:none!important;border:0!important;transform:none!important;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.rpop{max-height:88%;overflow-y:auto}
+.rh{display:flex;align-items:center;justify-content:space-between}
+.rx{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+.rsub{margin:0;font-size:13px;color:var(--muted)}
+.rl{display:flex;flex-direction:column;gap:8px}
+.ropt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:14px;padding:12px;border-radius:10px;cursor:pointer;text-align:right}
+.ropt i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.ropt.on{border-color:var(--accent)}
+.ropt.on i{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
+.rmore{display:none;flex-direction:column;gap:10px}
+.rmore.show{display:flex;animation:fadein .25s}
+.rsn button{border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;padding:10px;border-radius:8px;cursor:pointer;text-align:right}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:15px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.fld textarea{resize:vertical;min-height:90px}
+.row2{display:flex;gap:8px}
+.row2 .fld{flex:1;min-width:0}
+.tel{display:flex;direction:ltr;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.tel span{padding:10px 12px;color:var(--muted);border-right:1px solid var(--line)}
+.tel input{border:0!important;border-radius:0!important;direction:ltr}
+.phbox{display:flex;gap:8px;flex-wrap:wrap}
+.add{width:84px;height:84px;border:1px dashed var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--muted);cursor:pointer;text-align:center}
+.add input{display:none}
+.pimg{position:relative;width:84px;height:84px;border-radius:8px;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pimg button{position:absolute;top:4px;left:4px;width:22px;height:22px;border:0;border-radius:50%;background:var(--badge);color:#fff;cursor:pointer;line-height:1}
+.ferr{color:var(--accent);font-size:13px;min-height:18px}
+.submit{border:0;background:var(--accent-fill);color:#fff;font:inherit;font-size:16px;font-weight:700;padding:13px;border-radius:10px;cursor:pointer}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:10px 18px;border-radius:20px;font-size:14px;z-index:99;max-width:90%;text-align:center}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 12px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:none;width:86%;aspect-ratio:7/4;border-radius:12px;overflow:hidden;scroll-snap-align:center;background:var(--tile);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--muted);font-size:12px;cursor:pointer;text-align:center}
+.slide b{font-size:15px;color:var(--text)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.f{border:0}
+.slide input{display:none}
+.chg{position:absolute;bottom:8px;left:8px;background:var(--badge);color:#fff;font-size:12px;padding:3px 9px;border-radius:12px}
+.dots{display:flex;justify-content:center;gap:6px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent-fill)}
+.slide.s{border:0;align-items:flex-start;padding:16px 18px;gap:6px;color:#fff;text-align:right}
+.slide.s b{color:#fff;font-size:18px;line-height:1.6}
+.slide.s p{margin:0;font-size:13px;opacity:.92;line-height:1.7}
+.cta{margin-top:6px;border:0;background:#fff;color:#222;font:inherit;font-size:13px;font-weight:700;padding:7px 16px;border-radius:18px;cursor:pointer}
+.slide.s .hint{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.35);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px}
+.ttl{margin:0;flex:1;text-align:right;font-size:16px;font-weight:700}
+.top.t{min-height:56px;padding-top:8px;padding-bottom:8px}
+.in{animation:open .5s ease both}
+@media (prefers-reduced-motion:reduce){.in{animation:none}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+nav{display:flex;background:var(--bg);border-top:1px solid var(--line)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+nav button svg{width:26px;height:26px}
+nav button.on{color:var(--accent)}
+nav button:focus-visible,.search:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+html{-webkit-text-size-adjust:100%}
+button{touch-action:manipulation}
+.fld input,.fld select,.fld textarea,.cbar input[type=text],.search input,.rtxt,.loc select,.locbar select,.pin{font-size:16px!important}
+.back,.bm,.shr,.fback,.sb button{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.rx{padding:10px}.del{padding:8px 18px;font-size:13px}.chip{min-height:38px}
+.gdots i{box-shadow:0 0 3px rgba(0,0,0,.55)}
+.dd{white-space:pre-line}
+.ad h3,.dt,.dmeta,.drow span,.cmid b,.cmid small,.dd{overflow-wrap:anywhere}
+.pcall:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.ad:focus-visible,.crow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:-3px}
+.search:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+
+.mpick{position:absolute;inset:0;z-index:8;background:var(--surface);display:flex;flex-direction:column}
+.mpmap{position:relative;flex:1;overflow:hidden;background:#dfe5ea;touch-action:none;cursor:grab;direction:ltr}
+.mplayer{position:absolute;left:0;top:0;width:100%;height:100%}
+.mplayer img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;-webkit-user-drag:none}
+.mppin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:34px;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.mpzoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.mpzoom button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-size:22px;cursor:pointer}
+.mpattr{position:absolute;left:0;bottom:0;background:rgba(255,255,255,.85);color:#333;font-size:11px;padding:1px 6px}
+.mpbar{padding:10px 12px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+.lin{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:16px;direction:ltr;margin-bottom:8px}
+.pavw{position:relative;cursor:pointer;flex:none}
+.cam{position:absolute;bottom:-2px;left:-2px;background:var(--surface);border:1px solid var(--line);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.invb{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.invb a,.invb button{display:block;text-align:center;padding:12px;border-radius:8px;background:var(--accent-fill);color:#fff;border:0;font:inherit;text-decoration:none;cursor:pointer}
+.bcta{position:absolute;bottom:10px;right:12px;background:var(--accent-fill);color:#fff;padding:6px 14px;border-radius:16px;font-size:13px}
+.slide[data-link]{cursor:pointer}
+.admp{position:absolute;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column}
+.atabs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid var(--line);flex:none}
+.atabs button{flex:none;padding:8px 12px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+.atabs button.on{background:var(--accent-fill);color:#fff;border-color:transparent}
+.abody{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.acard small{color:var(--muted);overflow-wrap:anywhere}
+.arow{display:flex;gap:6px;flex-wrap:wrap}
+.arow button,.acard>button:not(.submit){padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+.arow button.dn{background:var(--accent-fill);color:#fff;border-color:transparent}
+.astat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.astat div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:13px}
+.astat b{display:block;font-size:22px}
+.abar{display:flex;align-items:center;gap:8px;font-size:13px}.abar i{display:block;height:10px;background:var(--accent-fill);border-radius:5px;min-width:3px}
+.abody input,.abody select{font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit;width:100%;box-sizing:border-box}
+.atag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--tile);color:var(--muted)}
+.annc{margin:8px 12px 0;padding:10px 12px;border-radius:10px;background:var(--tile);border:1px solid var(--accent);font-size:14px}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;text-align:center">برای استفاده از برنامه، جاوااسکریپت را فعال کنید.</p></noscript>
+<div class="app">
+  <div class="top" id="hdr">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      جستجو در همهٔ آگهی‌ها
+    </div>
+    <div class="loc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+      <b>کابل</b>
+    </div>
+  </div>
+  <div class="body"><main id="view"></main><div id="sheet"></div></div>
+  <nav id="tabs"></nav>
+</div>
+<script>
+var oldAds=[
+ {e:"🏠",n:"۴",t:"آپارتمان ۳ اتاقه در شهرنو، کابل",l:["رهن کامل","۱۵۰٬۰۰۰ افغانی"],s:"نردبان شده",w:"ملک در شهرنو"},
+ {e:"🏍",n:"۳",t:"فروش موتور هونداCG125، مدل ۲۰۲۰",l:["کارکرده","۶۵٬۰۰۰ افغانی"],s:"نردبان شده",w:"فروشگاه در چهارراهی صدارت"},
+ {e:"📱",n:"۵",t:"سامسونگ گلکسی A54، ۱۲۸ گیگ",l:["نو","۱۸٬۵۰۰ افغانی"],s:"نردبان شده",w:"موبایل‌فروشی در هرات"},
+ {e:"🚗",n:"۲",t:"تویوتا کرولا ۲۰۱۴، بدون حادثه",l:["کارکرده","۷۸۰٬۰۰۰ افغانی"],s:"نردبان شده",w:"سرای‌شهزاده"},
+ {e:"💻",n:"۱",t:"لپ‌تاپ HP کور i5 نسل ۸، رم ۸",l:["کارکرده","۲۲٬۰۰۰ افغانی"],s:"نردبان شده",w:"مزارشریف"}
+];
+var oldCats=[["🏠","املاک"],["🚗","وسایل نقلیه"],["📱","موبایل"],["💻","لوازم برقی"],["🛋","خانه و آشپزخانه"],["👕","پوشاک"],["💼","استخدام"],["🛠","خدمات"],["🐑","حیوانات"]];
+var icons={
+ home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>',
+ grid:'<g fill="none" stroke="currentColor" stroke-width="1.800"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></g>',
+ plus:'<g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></g>',
+ chat:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/>',
+ user:'<g fill="none" stroke="currentColor" stroke-width="1.800"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7z"/></g>'
+};
+var tabs=[["home","آگهی‌ها"],["grid","دسته‌بندی"],["plus","ثبت آگهی"],["chat","چت و تماس"],["user","دیوار من"]];
+var cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>';
+var cur=0,view=document.getElementById("view"),nav=document.getElementById("tabs");
+function draw(){
+  nav.innerHTML=tabs.map(function(t,i){
+    return '<button class="'+(i===cur?"on":"")+'" data-i="'+i+'"><svg viewBox="0 0 24 24">'+icons[t[0]]+'</svg>'+t[1]+'</button>';
+  }).join("");
+  if(cur===4){view.innerHTML=mineHTML();}else if(cur===3){view.innerHTML=chatListHTML();}else if(cur===2){view.innerHTML=postHTML();}else if(cur===0){
+    view.innerHTML='<div id="sl">'+sliderHTML()+'</div>'+filterBar()+sortBar()+sorted(ADS.filter(function(a){return (filt===-1||a.c===filt)&&(loc==='all'||a.w===loc);})).map(function(a){
+      return adHTML(a);
+    }).join("");
+  }else if(cur===1){
+    view.innerHTML='<div class="cats">'+tiles()+'</div>';
+  }else{
+    view.innerHTML='<div class="soon">این بخش به‌زودی ساخته می‌شود.</div>';
+  }
+  hdr.classList.toggle('t',cur!==0);hdr.innerHTML=cur===0?topHome+locHdr():'<h1 class="ttl">'+TITLES[cur]+'</h1>';view.scrollTop=0;syncQ();if(cur===2){setCond('');phLabel();}if(cur===4&&MSUB==='support'){supPhoto();}if(anim){view.classList.remove('in');void view.offsetWidth;view.classList.add('in');anim=false;}
+}
+nav.addEventListener("click",function(e){
+  var b=e.target.closest("button");
+  if(b){cur=+b.dataset.i;filt=-1;draw();}
+});
+var cats=[
+ {n:"استخدام و کاریابی",e:"💼",ad:{t:"استخدام حسابدار با تجربه، شرکت تجارتی در کابل",l:["تمام‌وقت","معاش: ۲۰٬۰۰۰ افغانی"],w:"کارته‌چهار، کابل"}},
+ {n:"املاک",e:"🏠",ad:{t:"آپارتمان ۳ اتاقه در شهرنو، کابل",l:["رهن کامل","۱۵۰٬۰۰۰ افغانی"],w:"شهرنو، کابل"}},
+ {n:"وسایل نقلیه",e:"🚗",ad:{t:"تویوتا کرولا ۲۰۱۴، بدون حادثه",l:["کارکرده","۷۸۰٬۰۰۰ افغانی"],w:"سرای‌شهزاده، کابل"}},
+ {n:"کالای دیجیتال",e:"📱",ad:{t:"سامسونگ گلکسی A54، ۱۲۸ گیگ",l:["نو","۱۸٬۵۰۰ افغانی"],w:"هرات"}},
+ {n:"وسایل خانه",e:"🛋",ad:{t:"یخچال دودرب ال‌جی، سالم",l:["کارکرده","۱۴٬۰۰۰ افغانی"],w:"مزارشریف"}},
+ {n:"وسایل شخصی",e:"⌚",ad:{t:"ساعت مچی مردانه سیکو",l:["نو","۵٬۵۰۰ افغانی"],w:"قندهار"}},
+ {n:"تجهیزات ساختمانی و صنعتی",e:"🏗",ad:{t:"جنراتور ۵ کیلووات، موتور پرکینز",l:["کارکرده","۸۵٬۰۰۰ افغانی"],w:"جلال‌آباد"}}
+];
+var arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+var sheet=document.getElementById("sheet");
+view.addEventListener("click",function(e){
+  var t=e.target.closest("[data-c]");
+  if(t){openCat(+t.dataset.c);}
+});
+sheet.addEventListener("click",function(e){
+  if(e.target.closest(".back")){sheet.innerHTML="";}
+});
+nav.addEventListener("click",function(){sheet.innerHTML="";});
+var anim=false,filt=-1;
+var CITY=['کابل','هرات','مزارشریف','قندهار','جلال‌آباد','کندز','غزنی','بامیان'];
+var D=[
+ [['استخدام حسابدار با تجربه','تمام‌وقت',20000],['مدیر فروش برای شرکت تجارتی','تمام‌وقت',35000],['راننده با گواهینامه','تمام‌وقت',12000],['مترجم زبان انگلیسی','پاره‌وقت',15000],['آشپز برای رستورانت','تمام‌وقت',14000],['برنامه‌نویس وب (جاوااسکریپت)','دورکاری',40000],['معلم ریاضی دورهٔ لیسه','پاره‌وقت',10000],['کارگر ماهر ساختمانی','روزمزد',800]],
+ [['آپارتمان ۳ اتاقه در شهرنو','رهن کامل',150000],['خانهٔ ۲ طبقه با حویلی','فروشی',5500000],['دکان تجارتی در بازار','کرایهٔ ماهانه',25000],['زمین مسکونی ۲ بسوه','فروشی',1800000],['آپارتمان ۲ اتاقه نزدیک پارک','کرایهٔ ماهانه',18000],['دفتر کار ۴ اتاقه','رهن کامل',300000],['خانهٔ ویلایی ۴ اتاقه','فروشی',7200000],['گدام ۵۰۰ متری','کرایهٔ ماهانه',60000]],
+ [['تویوتا کرولا ۲۰۱۴، بدون حادثه','کارکرده',780000],['موتور هوندا CG125، مدل ۲۰۲۰','کارکرده',65000],['تویوتا هایلکس دبل‌کابین','کارکرده',1450000],['موتر لوکس تویوتا ۲۰۰۷','کارکرده',420000],['بایسکل کوهستانی ۲۶ اینچ','نو',9000],['ریکشا باربری سه‌چرخ','کارکرده',120000],['نیسان وانت ۲۰۱۲','کارکرده',350000],['تویوتا پرادو ۲۰۱۰','کارکرده',1100000]],
+ [['سامسونگ گلکسی A54، ۱۲۸ گیگ','نو',18500],['آیفون ۱۱، ۶۴ گیگ','کارکرده',24000],['لپ‌تاپ HP کور i5 نسل ۸','کارکرده',22000],['تلویزیون ۴۳ اینچ هوشمند','نو',16000],['پلی‌استیشن ۴ با دو دسته','کارکرده',19000],['هدفون بی‌سیم','نو',1800],['تبلت شیائومی ۱۰ اینچ','نو',11000],['مودم وای‌فای 4G','نو',3500]],
+ [['یخچال دو‌درب ال‌جی','کارکرده',14000],['دست مبل ۷ نفره','کارکرده',12000],['ماشین لباسشویی ۷ کیلویی','نو',17000],['قالین دست‌باف ۶ متری','کارکرده',25000],['گاز ۴ شعله','نو',6500],['تخت‌خواب دونفره با تشک','نو',13000],['کولر آبی بزرگ','کارکرده',4500],['بخاری گازی','نو',3800]],
+ [['ساعت مچی مردانه سیکو','نو',5500],['کفش چرمی مردانه','نو',2200],['کیف دستی زنانه','نو',1800],['عینک آفتابی','نو',900],['کت و شلوار مردانه','نو',4500],['جاکت زمستانی','کارکرده',1500],['چمدان مسافرتی بزرگ','نو',3000],['انگشتر نقره با نگین','نو',2800]],
+ [['جنراتور ۵ کیلووات پرکینز','کارکرده',85000],['میکسر بتون','کارکرده',45000],['مجموعهٔ ابزار برقی','نو',12000],['داربست فلزی ۱۰۰ متر','کارکرده',30000],['جوشکاری اینورتر','نو',9000],['میلگرد ۱۴ (هر تن)','نو',62000],['کمپرسور هوا ۱۰۰ لیتری','کارکرده',16000],['لیفتراک دستی','کارکرده',38000]]
+];
+function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];});}
+function money(n){return fa(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'٬'));}
+var ADS=[];
+for(var k=0;k<8;k++){for(var ci=0;ci<cats.length;ci++){var it=D[ci][k];ADS.push({c:ci,e:cats[ci].e,t:it[0],s:it[1],p:(ci===0?'معاش: ':'')+money(it[2])+' افغانی',w:CITY[(ci+k)%8],n:fa((ci+k)%5+1)});}}
+function adHTML(a){
+  return '<div class="ad" role="button" tabindex="0" data-k="'+a.i+'"><div class="txt"><h3>'+esc(a.t)+'</h3><div class="meta">'+esc(a.s)+'<br>'+esc(a.p)+'</div><div class="loc2"><em>نردبان شده</em> '+esc(a.w)+'، '+esc(a.t2)+'</div></div><div class="thumb">'+(safeSrc(a.img)?'<img src="'+safeSrc(a.img)+'" alt="">':a.e)+(a.n?'<span class="cnt">'+cam+a.n+'</span>':'')+'</div></div>';
+}
+function tiles(){
+  return cats.map(function(c,i){return '<button class="cat" data-c="'+i+'"><span>'+c.e+'</span>'+c.n+'</button>';}).join('');
+}
+function filterBar(){
+  if(filt<0){return '';}
+  return '<div class="fbar"><button class="fback" aria-label="بازگشت به دسته‌ها">'+arrow+'</button><b>'+cats[filt].e+' '+cats[filt].n+'</b><button class="fclr">همهٔ آگهی‌ها</button></div>';
+}
+function openCat(i){filt=i;cur=0;anim=true;draw();}
+view.addEventListener('click',function(e){if(e.target.closest('.fclr')){filt=-1;anim=true;draw();}if(e.target.closest('.fback')){filt=-1;cur=1;anim=true;draw();}});
+var hdr=document.getElementById('hdr'),topHome=hdr.innerHTML;
+var TITLES=['','دسته خود را انتخاب کنید','آگهی خود را ثبت کنید','گفتگو‌های من','دیوار من'];
+var BANNERS=[null,null,null,null,null,null],hold=0;
+var BINFO=[],BFILE=null;
+function bOn(i){var b=BANNERS[i],f=BINFO[i]||{};return (b&&!(f.end&&f.end<Date.now()))?b:null;}
+function bLeft(f){if(!f||!f.end){return 'بدون محدودیت';}var d=Math.ceil((f.end-Date.now())/864e5);return d<=0?'منقضی شد':fa(d)+' روز مانده';}
+function sliderHTML(){
+  var s=BANNERS.map(function(_,i){
+    var b=bOn(i),f=BINFO[i]||{},h;
+    if(!b){h=sampleHTML(i,'');}
+    else{h='<label class="slide f"'+(f.link?' data-link="'+esc(f.link)+'"':'')+'><img src="'+esc(safeSrc(b))+'" alt="">'+(f.cta?'<span class="bcta">'+esc(f.cta)+'</span>':'')+'<span class="chg">تغییر تصویر</span></label>';}
+    if(ADMIN){h=h.replace('<label ','<label data-be="'+i+'" ').replace(/<span class="(chg|hint)">[^<]*<\/span>/,'<span class="$1">ویرایش · '+bLeft(f)+'</span>');}
+    return h;
+  }).join('');
+  var d=BANNERS.map(function(b,i){return '<i class="'+(i===0?'on':'')+'"></i>';}).join('');
+  return (typeof SETTINGS!=='undefined'&&SETTINGS.announcement?'<div class="annc">📢 '+esc(SETTINGS.announcement)+'</div>':'')+'<div class="adnote" id="adnote">اینجا جای تبلیغ شماست؛ آگهی‌ات را به چشم همهٔ افغانستان برسان 📣</div><div class="track">'+s+'</div><div class="dots">'+d+'</div>';
+}
+function curIdx(t){
+  var r=t.getBoundingClientRect(),c=r.left+r.width/2,best=0,dist=1e9;
+  [].forEach.call(t.children,function(s,i){var q=s.getBoundingClientRect(),m=Math.abs(q.left+q.width/2-c);if(m<dist){dist=m;best=i;}});
+  return best;
+}
+view.addEventListener('scroll',function(e){
+  var t=e.target;
+  if(t.classList&&t.classList.contains('track')){
+    var n=curIdx(t);
+    [].forEach.call(document.querySelectorAll('.dots i'),function(x,i){x.className=i===n?'on':'';});
+  }
+},true);
+view.addEventListener('pointerdown',function(){hold=Date.now()+6000;},true);
+view.addEventListener('change',function(e){
+  var el=e.target;
+  if(ADMIN&&el.dataset&&el.dataset.b!==undefined&&el.files&&el.files[0]){
+    var t=view.querySelector('.track'),pos=t?t.scrollLeft:0;
+    BANNERS[+el.dataset.b]=URL.createObjectURL(el.files[0]);
+    document.getElementById('sl').innerHTML=sliderHTML();
+    t=view.querySelector('.track');
+    if(t){t.scrollLeft=pos;}
+  }
+});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(function(){
+    var t=view.querySelector('.track');
+    if(!t||document.hidden||Date.now()<hold){return;}
+    t.children[(curIdx(t)+1)%t.children.length].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  },3000);
+}
+var SMP=[
+ {g:'linear-gradient(135deg,#a62626,#e0793c)',t:'کسب‌وکارت را اینجا تبلیغ کن',s:'اینجا کلیک کنید و آگهی خود را به همه نشان بدهید',c:'ورود به سایت'},
+ {g:'linear-gradient(135deg,#1f3a5f,#3d7ea6)',t:'ویزیت کارت دیجیتال شما',s:'اسم، شماره تماس و آدرس کسب‌وکارت را اینجا بگذار',c:'ثبت سفارش'},
+ {g:'linear-gradient(135deg,#14634a,#3fae7a)',t:'فروشگاه لوازم برقی کابل',s:'تخفیف ویژه تا آخر ماه، ارسال به همهٔ ولایات',c:'مشاهده فروشگاه'},
+ {g:'linear-gradient(135deg,#4a2c7a,#8a5cd0)',t:'املاک مطمئن',s:'خرید، فروش و کرایهٔ خانه در سراسر افغانستان',c:'تماس با ما'},
+ {g:'linear-gradient(135deg,#0f5c63,#2ab3a6)',t:'آموزش آنلاین زبان انگلیسی',s:'ثبت‌نام دورهٔ جدید شروع شد',c:'ثبت‌نام'},
+ {g:'linear-gradient(135deg,#7a4a14,#d6a032)',t:'ارسال بار به ولایات',s:'سریع، مطمئن و با قیمت مناسب',c:'درخواست ارسال'}
+];
+function sampleHTML(i,inp){
+  var m=SMP[i];
+  return '<label class="slide s" style="background:'+m.g+'"><b>'+m.t+'</b><p>'+m.s+'</p><button type="button" class="cta">'+m.c+'</button><span class="hint">بارگذاری عکس یا گیف</span>'+inp+'</label>';
+}
+var ADMIN=false,taps=0,tapT=0,admFail=0,admLock=0,ADMIN_H='6744446683308752';
+function h53(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return String(4294967296*(2097151&h2)+(h1>>>0));}
+function setAdmin(on){ADMIN=on;document.documentElement.classList.toggle('adm',on);var sl=document.getElementById('sl');if(sl){sl.innerHTML=sliderHTML();}}
+function askAdmin(){
+  if(Date.now()<admLock){toast('چند دقیقه بعد دوباره امتحان کنید');return;}
+  var p=window.prompt('رمز مدیر را وارد کنید:');if(p===null){return;}
+  if(h53(toEn(p.trim()))===ADMIN_H){admFail=0;setAdmin(true);}
+  else{admFail++;if(admFail>=3){admLock=Date.now()+120000;admFail=0;}toast('رمز نادرست است');}
+}
+view.addEventListener('click',function(e){
+  if(!e.target.closest('#adnote')){return;}
+  taps++;clearTimeout(tapT);tapT=setTimeout(function(){taps=0;},1500);
+  if(taps>=5){
+    taps=0;if(ADMIN){setAdmin(false);}else{askAdmin();}
+  }
+});
+ADS.forEach(function(a,i){a.i=i;a.pr=D[a.c][Math.floor(i/cats.length)][2];a.d=(i*13)%29;a.t2=a.d===0?'امروز':fa(a.d)+' روز پیش';});
+var sortMode='all';
+var SORTS=[['all','تمام آگهی‌ها'],['new','جدیدترین'],['old','قدیمی‌ترین'],['low','ارزان‌ترین'],['high','گران‌ترین']];
+function sortBar(){
+  return '<div class="chips">'+SORTS.map(function(s){return '<button class="chip'+(s[0]===sortMode?' on':'')+'" data-s="'+s[0]+'">'+s[1]+'</button>';}).join('')+'</div>';
+}
+function sorted(list){
+  var r=list.slice(),m=sortMode;
+  r.sort(function(x,y){
+    if(m==='new'){return x.d-y.d||x.i-y.i;}
+    if(m==='old'){return y.d-x.d||y.i-x.i;}
+    if(m==='low'){return x.pr-y.pr||x.i-y.i;}
+    if(m==='high'){return y.pr-x.pr||x.i-y.i;}
+    return x.i-y.i;
+  });
+  return r;
+}
+view.addEventListener('click',function(e){var c=e.target.closest('.chip');if(c){sortMode=c.dataset.s;draw();}});
+nav.addEventListener('click',function(){var b=nav.querySelector('button.on');if(b){b.classList.add('tap');}});
+var l0=hdr.querySelector('.loc');if(l0){l0.remove();}topHome=hdr.innerHTML;
+var loc='all',PH=[];
+var PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+function locBar(){
+  var o=['all'].concat(CITY).map(function(c){return '<option value="'+c+'"'+(c===loc?' selected':'')+'>'+(c==='all'?'همه‌ی افغانستان':c)+'</option>';}).join('');
+  return '<label class="locbar">'+PIN+'<span>موقعیت:</span><select id="locsel">'+o+'</select></label>';
+}
+function toEn(s){return String(s).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});}
+function toast(t){var d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},2400);}
+view.addEventListener('click',function(e){
+  var rm=e.target.closest('[data-rm]');
+  if(rm){PH.splice(+rm.dataset.rm,1);drawPH();return;}
+  if(e.target.closest('#f-go')){submitAd();}
+});
+view.addEventListener('change',function(e){
+  var el=e.target;
+  if(el.id==='locsel'){loc=el.value;draw();}
+  if(el.id==='f-ph'){
+    [].slice.call(el.files).forEach(function(f){if(PH.length<4){PH.push(URL.createObjectURL(f));}});
+    drawPH();
+  }
+});
+var GEO=null;
+function locHdr(){
+  var o=['all'].concat(CITY).map(function(c){return '<option value="'+c+'"'+(c===loc?' selected':'')+'>'+(c==='all'?'همه شهرها':c)+'</option>';}).join('');
+  return '<label class="loc">'+PIN+'<select id="locsel" aria-label="موقعیت">'+o+'</select></label>';
+}
+hdr.addEventListener('change',function(e){if(e.target.id==='locsel'){loc=e.target.value;draw();}});
+var EX=[
+ ['استخدام حسابدار با تجربه','شرایط کار، ساعت کاری و مهارت‌های لازم را بنویسید',20000],
+ ['آپارتمان ۳ اتاقه در شهرنو','متراژ، تعداد اتاق، آدرس و امکانات را بنویسید',150000],
+ ['تویوتا کرولا ۲۰۱۴','مدل، کارکرد، رنگ و وضعیت موتر را بنویسید',780000],
+ ['سامسونگ گلکسی A54','برند، مدل، حافظه، وضعیت و گارانتی را بنویسید',18500],
+ ['یخچال دو‌درب ال‌جی','برند، اندازه، سن و وضعیت جنس را بنویسید',14000],
+ ['ساعت مچی مردانه سیکو','جنس، سایز، برند و وضعیت را بنویسید',5500],
+ ['جنراتور ۵ کیلووات پرکینز','ظرفیت، برند، ساعت کارکرد و وضعیت را بنویسید',85000]
+];
+function setEx(i){
+  var t=document.getElementById('f-title'),d=document.getElementById('f-desc'),p=document.getElementById('f-price');
+  if(i===''){t.placeholder='اول دسته‌بندی را انتخاب کنید';d.placeholder='جزئیات آگهی را بنویسید';p.placeholder='قیمت به افغانی';return;}
+  var x=EX[+i];
+  t.placeholder='مثلاً: '+x[0];d.placeholder=x[1];p.placeholder='مثلاً: '+money(x[2]);
+}
+view.addEventListener('click',function(e){
+  var ad=e.target.closest('.ad[data-k]');
+  if(ad){openDetail(+ad.dataset.k);return;}
+  
+});
+view.addEventListener('change',function(e){if(e.target.id==='f-cat'){setEx(e.target.value);}});
+sheet.addEventListener('click',function(e){});
+var COND='',SAVED={},curK=0,ghold=0;
+var CG=[[34.5553,69.2075],[34.3529,62.2040],[36.7090,67.1109],[31.6289,65.7372],[34.4415,70.4361],[36.7280,68.8570],[33.5536,68.4173],[34.8210,67.8270]];
+function showErr(msg,id){
+  var b=document.querySelector('.body'),old=b.querySelector('.errbar');
+  if(old){old.remove();}
+  var d=document.createElement('div');d.className='errbar';d.setAttribute('role','alert');d.textContent='⚠️ '+msg;
+  b.appendChild(d);setTimeout(function(){d.remove();},3200);
+  var f=id&&document.getElementById(id);
+  if(f){f.classList.remove('bad');void f.offsetWidth;f.classList.add('bad');if(f.scrollIntoView){f.scrollIntoView({block:'center',behavior:'smooth'});}setTimeout(function(){f.classList.remove('bad');},700);}
+}
+function postHTML(){
+  PH=[];GEO=null;COND='';
+  var oc=cats.map(function(c,i){return '<option value="'+i+'">'+c.e+' '+c.n+'</option>';}).join('');
+  var oy=CITY.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
+  return '<div class="pf">'+
+  '<label class="fld">شهر<select id="f-city"><option value="">انتخاب کنید</option>'+oy+'</select></label>'+
+  '<label class="fld">دسته‌بندی<select id="f-cat"><option value="">انتخاب کنید</option>'+oc+'</select></label>'+
+  '<label class="fld">عنوان آگهی<input id="f-title" maxlength="60" placeholder="اول دسته‌بندی را انتخاب کنید"></label>'+
+  '<label class="fld">توضیحات (اختیاری)<textarea id="f-desc" maxlength="1000" placeholder="جزئیات آگهی را بنویسید"></textarea></label>'+
+  '<label class="fld">قیمت (افغانی)<input id="f-price" maxlength="12" inputmode="numeric" placeholder="قیمت به افغانی"></label>'+
+  '<div class="fld">وضعیت<div class="seg" id="f-cond"><button type="button" data-cond="نو">نو</button><button type="button" data-cond="در حد نو">در حد نو</button><button type="button" data-cond="کارکرده">کارکرده</button></div></div>'+
+  '<label class="fld">محله یا آدرس (اختیاری)<input id="f-area" maxlength="60" placeholder="مثلاً: شهرنو، نزدیک پارک"></label>'+
+  '<div class="fld">موقعیت دقیق (اختیاری)<div class="row2"><button type="button" class="gbtn" id="f-gps" style="flex:1">📍 موقعیت فعلی من</button><button type="button" class="gbtn" id="f-map" style="flex:1">🗺️ انتخاب روی نقشه</button></div><div class="gst" id="f-gst">اگر ثبت کنید، موقعیت دقیق شما در آگهی دیده می‌شود. خالی گذاشتن آن اشکالی ندارد.</div></div>'+
+  '<label class="fld">شماره تماس<div class="tel" id="f-telw"><span>+93</span><input id="f-tel" maxlength="14" inputmode="tel" placeholder="7xx xxx xxx"></div></label>'+
+  '<div class="fld">عکس‌ها (تا ۵ عکس)<div class="phbox" id="ph">'+phHTML()+'</div></div>'+
+  '<button type="button" class="submit" id="f-go">ثبت آگهی</button></div>';
+}
+function submitAd(){
+  function v(id){return document.getElementById(id).value.trim();}
+  var city=v('f-city'),ci=v('f-cat'),title=v('f-title');
+  var price=parseInt(toEn(v('f-price')).replace(/[^0-9]/g,''),10);
+  var tel=toEn(v('f-tel')).replace(/[^0-9]/g,'');
+  if(tel.charAt(0)==='0'){tel=tel.slice(1);}
+  if(!city){showErr('لطفاً شهر را انتخاب کنید.','f-city');return;}
+  if(ci===''){showErr('لطفاً دسته‌بندی را انتخاب کنید.','f-cat');return;}
+  if(title.length<3){showErr('لطفاً عنوان آگهی را بنویسید (حداقل ۳ حرف).','f-title');return;}
+  if(!price||price>2000000000){showErr('لطفاً قیمت را درست (به افغانی) وارد کنید.','f-price');return;}
+  if(!/^7[0-9]{8}$/.test(tel)){showErr('شماره موبایل باید ۹ رقم باشد و با ۷ شروع شود.','f-tel');return;}
+  var cn=+ci;
+  if(API.on){submitServer({t:title,c:cn,w:city,area:v('f-area'),pr:price,s:COND||cats[cn].n,desc:v('f-desc'),tel:'+93'+tel,geo:GEO,imgs:PH.slice()});return;}
+  var minI=ADS.reduce(function(m,a){return Math.min(m,a.i);},0);
+  ADS.unshift({c:cn,e:cats[cn].e,t:title,s:COND||cats[cn].n,p:(cn===0?'معاش: ':'')+money(price)+' افغانی',w:city,area:v('f-area'),geo:GEO,n:PH.length?fa(PH.length):'',img:PH[0]||'',imgs:PH.slice(),i:minI-1,pr:price,d:0,t2:'امروز',tel:'+93'+tel,desc:v('f-desc'),mine:true});
+  PH=[];GEO=null;COND='';loc='all';filt=-1;sortMode='all';cur=0;anim=true;draw();
+  toast('آگهی شما ثبت شد ✅');
+}
+function bmIcon(on){return '<svg viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg>';}
+function openDetail0(k){
+  var a=ADS.filter(function(x){return x.i===k;})[0];
+  if(!a){return;}
+  curK=k;hdr.style.display='none';nav.style.display='none';
+  var slides;
+  if(a.imgs&&a.imgs.length){slides=a.imgs.map(function(u){return '<img src="'+safeSrc(u)+'" alt="">';}).join('');}
+  else{slides=['#cfd8e3','#e3d3cf','#d3e3d5'].map(function(g){return '<div class="hero" style="background:'+g+'">'+a.e+'</div>';}).join('');}
+  var n=a.imgs&&a.imgs.length?a.imgs.length:3;
+  var dots='';for(var j=0;j<n;j++){dots+='<i class="'+(j===0?'on':'')+'"></i>';}
+  var g0=a.geo||(CITY.indexOf(a.w)>-1?{lat:CG[CITY.indexOf(a.w)][0],lng:CG[CITY.indexOf(a.w)][1],approx:true}:null);
+  var map=g0?'<a class="maplink" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+g0.lat+','+g0.lng+'">🗺️ نمایش روی نقشه'+(g0.approx?' (موقعیت تقریبی)':'')+'</a>':'';
+  var call=a.tel?'<a class="dcall" href="tel:'+a.tel+'">تماس</a>':'<a class="dcall off">تماس</a>';
+  sheet.innerHTML='<div class="sheet"><div class="sh"><button class="back" aria-label="بازگشت">'+arrow+'</button><span class="sp"></span><button class="bm'+(SAVED[k]?' on':'')+'" id="d-bm" aria-label="نشان کردن">'+bmIcon(SAVED[k])+'</button></div>'+
+  '<div class="sbody"><div class="gwrap"><div class="gal">'+slides+'</div>'+(n>1?'<div class="gdots">'+dots+'</div>':'')+'</div>'+
+  '<div class="dbody"><h1 class="dt">'+esc(a.t)+'</h1><div class="dmeta">'+esc(a.t2)+' در '+esc(a.w)+'</div><div class="dprice">'+esc(a.p)+'</div>'+
+  '<h3 class="dh">مشخصات</h3>'+
+  '<div class="drow"><span>دسته‌بندی</span><span>'+cats[a.c].n+'</span></div>'+
+  '<div class="drow"><span>وضعیت</span><span>'+esc(a.s)+'</span></div>'+
+  '<div class="drow"><span>شهر</span><span>'+esc(a.w)+'</span></div>'+
+  (a.area?'<div class="drow"><span>محله</span><span>'+esc(a.area)+'</span></div>':'')+
+  '<div class="drow"><span>زمان ثبت</span><span>'+esc(a.t2)+'</span></div>'+
+  '<h3 class="dh">توضیحات</h3><p class="dd">'+esc(a.desc||'این آگهی نمونه است. توضیحات کامل را آگهی‌دهنده می‌نویسد.')+'</p>'+
+  '<h3 class="dh">لوکیشن</h3><div class="dd">'+esc(a.w)+(a.area?'، '+esc(a.area):'')+'</div>'+map+
+  '<button type="button" class="rep" id="d-rep">🚩 گزارش آگهی</button><div class="rsn" id="d-rsn"></div>'+
+  '</div></div><div class="dbar dbtns">'+call+'<button type="button" class="dchat" id="d-chat">چت</button></div></div>';
+}
+view.addEventListener('click',function(e){
+  if(!e.target.closest('#f-gps')){return;}
+  var st=document.getElementById('f-gst'),city=document.getElementById('f-city').value;
+  function fb(){GEO=null;st.textContent='موقعیت دریافت نشد؛ می‌توانید روی نقشه انتخاب کنید یا خالی بگذارید.';}
+  if(!navigator.geolocation){fb();return;}
+  st.textContent='در حال دریافت موقعیت…';
+  navigator.geolocation.getCurrentPosition(function(p){GEO={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};geoStatus();},fb,{timeout:10000,enableHighAccuracy:true});
+});
+view.addEventListener('click',function(e){
+  var b=e.target.closest('[data-cond]');
+  if(!b){return;}
+  COND=b.dataset.cond;
+  [].forEach.call(document.querySelectorAll('#f-cond button'),function(x){x.classList.toggle('on',x===b);});
+});
+sheet.addEventListener('click',function(e){
+  if(e.target.closest('.back')){hdr.style.display='';nav.style.display='';return;}
+  var bm=e.target.closest('#d-bm');
+  if(bm){SAVED[curK]=!SAVED[curK];if(API.on){API.save(adOf(curK),SAVED[curK]);}bm.classList.toggle('on',SAVED[curK]);bm.innerHTML=bmIcon(SAVED[curK]);toast(SAVED[curK]?'آگهی نشان شد':'نشان آگهی حذف شد');return;}
+  if(e.target.closest('#d-rep')){
+    var r=document.getElementById('d-rsn');
+    r.innerHTML=r.innerHTML?'':['کلاهبرداری یا فریب','اطلاعات نادرست','قیمت یا دسته‌بندی اشتباه','محتوای نامناسب','آگهی تکراری'].map(function(t){return '<button type="button">'+t+'</button>';}).join('');
+    return;
+  }
+  var rs=e.target.closest('.rsn button');
+  
+});
+sheet.addEventListener('pointerdown',function(){ghold=Date.now()+8000;},true);
+sheet.addEventListener('scroll',function(e){
+  var t=e.target;
+  if(t.classList&&t.classList.contains('gal')){
+    var n=curIdx(t);
+    [].forEach.call(sheet.querySelectorAll('.gdots i'),function(x,i){x.className=i===n?'on':'';});
+  }
+},true);
+nav.addEventListener('click',function(){hdr.style.display='';});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(function(){
+    var g=sheet.querySelector('.gal');
+    if(!g||g.children.length<2||document.hidden||Date.now()<ghold){return;}
+    var n=(curIdx(g)+1)%g.children.length,dir=getComputedStyle(g).direction==='rtl'?-1:1;
+    g.scrollTo({left:dir*n*g.clientWidth,behavior:'smooth'});
+  },5000);
+}
+var CHATS=[
+ {ad:3,name:'احمد‌شاه',u:1,m:[{w:'me',t:'سلام، این گوشی هنوز موجوده؟',tm:'۱۰:۴۰'},{w:'them',t:'سلام، بله موجود است.',tm:'۱۰:۴۱'},{w:'me',t:'آخرین قیمت چنده؟',tm:'۱۰:۴۲'},{w:'them',t:'قیمتش قابل مذاکره است.',tm:'۱۰:۴۵'}]},
+ {ad:10,name:'مریم',u:0,m:[{w:'them',t:'سلام، در خدمتم.',tm:'۹:۱۵'},{w:'me',t:'ممنون، فردا خبر می‌دم.',tm:'۹:۲۰'}]},
+ {ad:22,name:'نورالله',u:2,m:[{w:'them',t:'می‌توانید برای دیدن زمین بیایید.',tm:'۸:۳۰'},{w:'them',t:'شماره‌ام را هم دارید؟',tm:'۸:۳۱'}]}
+];
+var RIMG='',chatFrom=null,curC=0,rc=0;
+var REPL=['سلام، ممنون از پیام شما.','بله، موجود است.','قیمت قابل مذاکره است.','می‌توانید با شماره‌ام تماس بگیرید.','کی می‌توانید برای دیدن بیایید؟'];
+var SEND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function safeSrc(u){u=String(u||'');return (/^(blob:|data:image\/(jpeg|png|webp|gif);base64,)/.test(u)||(SB_URL&&u.indexOf(SB_URL+'/storage/v1/object/public/')===0))?u:'';}
+function adOf(i){return ADS.filter(function(x){return x.i===i;})[0];}
+function nowT(){var d=new Date();return fa(('0'+d.getHours()).slice(-2))+':'+fa(('0'+d.getMinutes()).slice(-2));}
+function msgHTML(m){return '<div class="msg '+m.w+'">'+(m.img?'<img src="'+m.img+'" alt="">':'')+(m.t?esc(m.t):'')+'<small>'+m.tm+'</small></div>';}
+function chatListHTML(){
+  if(!CHATS.length){return '<div class="soon">هنوز گفتگویی ندارید.<br>از صفحهٔ هر آگهی روی «چت» بزنید.</div>';}
+  return CHATS.map(function(c,i){
+    var a=adOf(c.ad),l=c.m[c.m.length-1]||{t:'',tm:''};
+    return '<div class="crow" role="button" tabindex="0" data-ci="'+i+'"><div class="cav">'+c.name.charAt(0)+'</div><div class="cmid"><b>'+c.name+'</b><small>'+(a?esc(a.t):'')+'</small><p>'+(l.img?'📷 تصویر':esc(l.t))+'</p></div><div class="cside"><span>'+l.tm+'</span>'+(c.u?'<span class="ubadge">'+fa(c.u)+'</span>':'')+'</div></div>';
+  }).join('');
+}
+function openChat(ci){
+  curC=ci;var c=CHATS[ci],a=adOf(c.ad);c.u=0;hdr.style.display='none';nav.style.display='none';
+  sheet.innerHTML='<div class="sheet"><div class="sh"><button class="back" id="c-back" aria-label="بازگشت">'+arrow+'</button><div class="cav">'+c.name.charAt(0)+'</div><div class="cinfo"><b>'+c.name+'</b><span>'+(a?esc(a.t):'')+'</span></div></div><div class="cmsgs" id="cm">'+c.m.map(msgHTML).join('')+'</div><div class="cbar"><label class="catt">📎<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" id="c-file"></label><input type="text" id="c-in" maxlength="500" placeholder="پیام خود را بنویسید…" autocomplete="off"><button type="button" class="csend" id="c-send" aria-label="ارسال">'+SEND+'</button></div></div>';
+  var m=document.getElementById('cm');m.scrollTop=m.scrollHeight;
+}
+function openChatFor(k){
+  var i=-1;
+  CHATS.forEach(function(c,j){if(c.ad===k){i=j;}});
+  if(i<0){CHATS.push({ad:k,name:'آگهی‌دهنده',u:0,m:[]});i=CHATS.length-1;}
+  openChat(i);
+}
+var lastSend=0;
+function sendMsg(t,img){if(Date.now()-lastSend<600){toast('کمی آهسته‌تر');return;}lastSend=Date.now();
+  var my=curC,c=CHATS[my],m=document.getElementById('cm');
+  var o={w:'me',t:t,img:img||'',tm:nowT()};
+  c.m.push(o);m.insertAdjacentHTML('beforeend',msgHTML(o));m.scrollTop=m.scrollHeight;
+  setTimeout(function(){
+    var mm=document.getElementById('cm');
+    if(!mm||curC!==my){return;}
+    mm.insertAdjacentHTML('beforeend','<div class="msg them typ" id="c-typ"><i></i><i></i><i></i></div>');mm.scrollTop=mm.scrollHeight;
+    setTimeout(function(){
+      var ty=document.getElementById('c-typ');if(ty){ty.remove();}
+      var r={w:'them',t:REPL[rc++%REPL.length],img:'',tm:nowT()};
+      CHATS[my].m.push(r);
+      var m2=document.getElementById('cm');
+      if(m2&&curC===my){m2.insertAdjacentHTML('beforeend',msgHTML(r));m2.scrollTop=m2.scrollHeight;}
+    },1400);
+  },700);
+}
+function rimgHTML(){
+  return RIMG?'<div class="pimg"><img src="'+RIMG+'" alt=""><button type="button" data-rr="1" aria-label="حذف">✕</button></div>':'<label class="add"><span style="font-size:22px">📷</span>افزودن عکس<input type="file" id="r-file" accept="image/jpeg,image/png,image/webp,image/gif"></label>';
+}
+function drawR(){document.getElementById('r-img').innerHTML=rimgHTML();}
+function rformHTML(){
+  return '<div class="rform"><textarea id="r-txt" class="rtxt" placeholder="لطفاً توضیحات بدهید؛ مثلاً مشکل این آگهی چیست؟"></textarea><div class="phbox" id="r-img">'+rimgHTML()+'</div><button type="button" class="submit" id="r-send">ارسال گزارش</button></div>';
+}
+view.addEventListener('click',function(e){
+  var r=e.target.closest('.crow');
+  if(r){chatFrom=null;openChat(+r.dataset.ci);}
+});
+sheet.addEventListener('click',function(e){
+  if(e.target.closest('#c-back')){var f=chatFrom;chatFrom=null;if(f!==null){openDetail(f);}else if(cur===3){draw();}return;}
+  if(e.target.closest('#c-send')){var inp=document.getElementById('c-in'),t=inp.value.trim();if(t){inp.value='';sendMsg(t,'');}inp.focus();return;}
+  if(e.target.closest('#d-chat')){chatFrom=curK;openChatFor(curK);return;}
+  var rs=document.getElementById('d-rsn');
+  if(e.target.closest('#d-rep')){
+    if(rs.innerHTML&&!rs.querySelector('[data-other]')&&!rs.querySelector('.rform')){rs.insertAdjacentHTML('beforeend','<button type="button" data-other="1">سایر</button>');}
+    return;
+  }
+  var rb=e.target.closest('#d-rsn > button');
+  if(rb){
+    if(rb.dataset.other){RIMG='';rs.innerHTML=rformHTML();}
+    else{rs.innerHTML='';toast('گزارش شما ثبت شد؛ ممنون');}
+    return;
+  }
+  if(e.target.closest('[data-rr]')){RIMG='';drawR();return;}
+  if(e.target.closest('#r-send')){
+    var tx=document.getElementById('r-txt').value.trim();
+    if(tx.length<5){showErr('لطفاً توضیحات را بنویسید (حداقل ۵ حرف).','r-txt');return;}
+    rs.innerHTML='';RIMG='';toast('گزارش شما ثبت شد؛ ممنون');
+  }
+});
+sheet.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.id==='c-in'){e.preventDefault();var t=e.target.value.trim();if(t){e.target.value='';sendMsg(t,'');}}
+});
+sheet.addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];
+  if(!f){return;}
+  if(e.target.id==='c-file'){sendMsg('',URL.createObjectURL(f));e.target.value='';}
+  if(e.target.id==='r-file'){RIMG=URL.createObjectURL(f);drawR();}
+});
+sheet.addEventListener('click',function(e){if(e.target.closest('.dcall.off')){showFake();}});
+document.querySelector('.body').addEventListener('click',function(e){
+  if(e.target.id==='pop'||e.target.id==='pop-x'){var p=document.getElementById('pop');if(p){p.remove();}}
+});
+var kb=false;
+
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.ad[tabindex],.crow[tabindex]')){e.preventDefault();e.target.click();}
+});
+document.addEventListener('focusin',function(e){
+  var t=e.target;
+  if((t.tagName==='INPUT'&&t.type!=='file')||t.tagName==='TEXTAREA'){kb=true;nav.style.display='none';}
+});
+document.addEventListener('focusout',function(){
+  setTimeout(function(){
+    var a=document.activeElement;
+    if(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='file'))){return;}
+    kb=false;
+    if(!sheet.innerHTML.trim()){nav.style.display='';}
+  },80);
+});
+function showFake(){
+  var b=document.querySelector('.body');
+  if(b.querySelector('#pop')){return;}
+  var d=('000'+(Math.abs(curK)%1000)).slice(-3);
+  b.insertAdjacentHTML('beforeend','<div class="popbg" id="pop"><div class="pop"><b>شمارهٔ تماس</b><div class="num">+۹۳ ۷۷۰ ۱۲۳ '+fa(d)+'</div><small>این شماره نمونه است و فقط برای نمایش است.</small><div class="pbtns"><a class="pcall" href="tel:+93770123'+d+'">📞 تماس</a><button type="button" class="pclose" id="pop-x">بستن</button></div></div></div>');
+}
+var RSN=['کلاهبرداری یا فریب','اطلاعات نادرست','قیمت یا دسته‌بندی اشتباه','محتوای نامناسب','آگهی تکراری','سایر'],RSEL=-1;
+function rpImg(){
+  return RIMG?'<div class="pimg"><img src="'+RIMG+'" alt=""><button type="button" data-rpx="1" aria-label="حذف">✕</button></div>':'<label class="add"><span style="font-size:22px">📷</span>افزودن عکس<input type="file" id="rp-file" accept="image/jpeg,image/png,image/webp,image/gif"></label>';
+}
+function openRep(){
+  var b=document.querySelector('.body');
+  if(b.querySelector('#rpop')){return;}
+  RSEL=-1;RIMG='';
+  var sh=sheet.firstElementChild;if(sh){sh.classList.add('hidebar');}
+  b.insertAdjacentHTML('beforeend','<div class="popbg" id="rpop"><div class="pop rpop"><div class="rh"><b>گزارش آگهی</b><button type="button" class="rx" id="rp-x" aria-label="بستن">✕</button></div><p class="rsub">دلیل گزارش را انتخاب کنید</p><div class="rl">'+RSN.map(function(t,i){return '<button type="button" class="ropt" data-ro="'+i+'"><i></i>'+t+'</button>';}).join('')+'</div><div class="rmore" id="rp-more"><textarea id="rp-txt" maxlength="500" class="rtxt" placeholder="لطفاً توضیحات بدهید؛ مثلاً مشکل این آگهی چیست؟"></textarea><div class="phbox" id="rp-img">'+rpImg()+'</div></div><button type="button" class="submit" id="rp-send">ارسال گزارش</button></div></div>');
+}
+function closeRep(){
+  var p=document.getElementById('rpop');if(p){p.remove();}
+  var sh=sheet.firstElementChild;if(sh){sh.classList.remove('hidebar');}
+}
+sheet.addEventListener('click',function(e){
+  if(e.target.closest('#d-rep')){document.getElementById('d-rsn').innerHTML='';openRep();}
+});
+var bd=document.querySelector('.body');
+bd.addEventListener('click',function(e){
+  if(e.target.id==='rpop'||e.target.closest('#rp-x')){closeRep();return;}
+  var o=e.target.closest('.ropt');
+  if(o){
+    RSEL=+o.dataset.ro;
+    [].forEach.call(document.querySelectorAll('.ropt'),function(x){x.classList.toggle('on',x===o);});
+    document.getElementById('rp-more').classList.toggle('show',RSEL===RSN.length-1);
+    return;
+  }
+  if(e.target.closest('[data-rpx]')){RIMG='';document.getElementById('rp-img').innerHTML=rpImg();return;}
+  if(e.target.closest('#rp-send')){
+    if(RSEL<0){showErr('لطفاً دلیل گزارش را انتخاب کنید.');return;}
+    if(RSEL===RSN.length-1&&document.getElementById('rp-txt').value.trim().length<5){showErr('لطفاً توضیحات را بنویسید (حداقل ۵ حرف).','rp-txt');return;}
+    if(API.on){API.report(adOf(curK),RSN[RSEL],(document.getElementById('rp-txt')||{}).value);}closeRep();RIMG='';toast('گزارش شما ثبت شد؛ ممنون');
+  }
+});
+bd.addEventListener('change',function(e){
+  if(e.target.id==='rp-file'&&e.target.files[0]){RIMG=URL.createObjectURL(e.target.files[0]);document.getElementById('rp-img').innerHTML=rpImg();}
+});
+nav.addEventListener('animationend',function(){
+  [].forEach.call(nav.querySelectorAll('button.tap'),function(b){b.classList.remove('tap');});
+});
+var USER=null,THEME='auto',Q='',MSUB='home',LTEL='';
+try{
+  var su=localStorage.getItem('dvuser');
+  if(su){var u0=JSON.parse(su),p0=u0&&u0.prefs||{};
+    if(u0&&/^7[0-9]{8}$/.test(String(u0.phone))&&typeof u0.name==='string'&&u0.name.length>0){
+      USER={phone:String(u0.phone),name:u0.name.slice(0,30),city:typeof u0.city==='string'?u0.city.slice(0,30):'',bio:typeof u0.bio==='string'?u0.bio.slice(0,120):'',
+        photo:/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(String(u0.photo||''))?u0.photo:'',prefs:{msg:p0.msg!==false,promo:!!p0.promo}};
+    }
+  }
+  var st=localStorage.getItem('dvtheme');if(st==='auto'||st==='light'||st==='dark'){THEME=st;}
+}catch(x){}
+function saveUser(){if(API.on){API.syncProfile();return;}try{localStorage.setItem('dvuser',JSON.stringify(USER));}catch(x){}}
+function applyTheme(){var r=document.documentElement;if(THEME==='auto'){r.removeAttribute('data-theme');}else{r.setAttribute('data-theme',THEME);}try{localStorage.setItem('dvtheme',THEME);}catch(x){}}
+applyTheme();
+var sdiv=hdr.querySelector('.search');
+if(sdiv){var sv=sdiv.querySelector('svg');sdiv.innerHTML='';if(sv){sdiv.appendChild(sv);}sdiv.insertAdjacentHTML('beforeend','<input id="q" type="search" aria-label="جستجو در آگهی‌ها" maxlength="60" placeholder="جستجو در همهٔ آگهی‌ها" autocomplete="off" enterkeyhint="search">');topHome=hdr.innerHTML;}
+function norm(s){return toEn(String(s)).toLowerCase().replace(/\u064a/g,'\u06cc').replace(/\u0643/g,'\u06a9').replace(/\u200c/g,'');}
+function applyQ(){
+  var old=document.getElementById('noq');if(old){old.remove();}
+  if(cur!==0){return;}
+  var q=norm(Q),n=0;
+  [].forEach.call(view.querySelectorAll('.ad'),function(el){
+    var a=adOf(+el.dataset.k),t=a?[a.t,a.s,a.p,a.w,a.area||'',cats[a.c].n].join(' '):el.textContent;
+    var ok=!q||norm(t).indexOf(q)>-1;
+    el.style.display=ok?'':'none';
+    if(ok){n++;}
+  });
+  if(n===0){view.insertAdjacentHTML('beforeend','<div class="soon" id="noq">'+(q?'آگهی‌ای با این جستجو پیدا نشد.':'آگهی‌ای در این بخش نیست.')+'</div>');}
+}
+function syncQ(){
+  if(cur!==4){MSUB='home';}
+  var qi=document.getElementById('q');if(qi){qi.value=Q;}
+  applyQ();
+}
+hdr.addEventListener('input',function(e){
+  if(e.target.id==='q'){Q=e.target.value;applyQ();var c=view.querySelector('.chips');if(Q&&cur===0&&c){view.scrollTop=c.offsetTop;}}
+});
+hdr.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='q'){e.target.blur();}});
+function subBar(t){return '<div class="sb"><button data-m="home" aria-label="بازگشت">'+arrow+'</button>'+t+'</div>';}
+function openInfo(t,h){
+  var b=document.querySelector('.body');
+  b.insertAdjacentHTML('beforeend','<div class="popbg" id="ipop"><div class="pop rpop"><b>'+t+'</b>'+h+'<div class="pbtns"><button type="button" class="pclose" id="ip-x">بستن</button></div></div></div>');
+}
+function openName(){
+  var b=document.querySelector('.body');
+  b.insertAdjacentHTML('beforeend','<div class="popbg" id="npop"><div class="pop"><b>ویرایش نام</b><input class="pin" id="nm" maxlength="30" value="'+esc(USER.name)+'"><div class="pbtns"><button type="button" class="pcall" id="nm-ok">ذخیره</button><button type="button" class="pclose" id="nm-x">بستن</button></div></div></div>');
+}
+var RULES='<ul class="ptxt"><li>قبل از پرداخت، کالا را از نزدیک ببینید.</li><li>به کسی پیش‌پرداخت یا بیعانه ندهید.</li><li>محل دیدار را جای شلوغ و امن انتخاب کنید.</li><li>اگر قیمت خیلی پایین‌تر از بازار بود، شک کنید.</li><li>کد تأیید یا اطلاعات حساب خود را به کسی ندهید.</li><li>آگهی مشکوک را گزارش کنید.</li></ul>';
+var ABOUT='<p class="ptxt" style="padding:0">نسخهٔ نمونهٔ ۰٫۱. این پیش‌نمایش برای بررسی ظاهر و تجربهٔ کاربری ساخته شده است. آگهی‌ها و گفتگوها فقط تا بستن صفحه می‌مانند.</p>';
+function loginStep2(){
+  document.getElementById('lbody').innerHTML='<p>کد ۴ رقمی را وارد کنید<br><small>(در نسخهٔ نمونه، هر کدی قبول است)</small></p><input class="lcode" id="l-code" inputmode="numeric" maxlength="4" placeholder="• • • •" autocomplete="off"><div class="lerr" id="l-err"></div><button type="button" class="submit" id="l-ok">ورود</button><button type="button" class="lnk" id="l-back">تغییر شماره</button>';
+}
+function lerr(msg,id){
+  document.getElementById('l-err').textContent=msg;
+  var f=document.getElementById(id);f.classList.remove('bad');void f.offsetWidth;f.classList.add('bad');
+}
+function logout(){
+  USER=null;IS_ADMIN=false;SAVED={};ADS=ADS.filter(function(a){return !a.mine;});try{localStorage.removeItem('dvuser');}catch(x){}
+  if(API.on){API.signOut().then(function(){return API.loadAds();}).then(function(){draw();});}
+  cur=0;MSUB='home';draw();toast('از حساب خارج شدید');
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('#l-go')){
+    var d=toEn(document.getElementById('l-tel').value).replace(/[^0-9]/g,'');
+    if(d.charAt(0)==='0'){d=d.slice(1);}
+    if(!/^7[0-9]{8}$/.test(d)){lerr('شماره موبایل باید ۹ رقم باشد و با ۷ شروع شود.','l-telw');return;}
+    if(!document.getElementById('l-acc').checked){lerr('لطفاً قوانین را بپذیرید.','l-accw');return;}LTEL=d;loginStep2();return;
+  }
+  if(t.closest('#l-back')){loginStep1();return;}
+  if(t.closest('#l-ok')){
+    var c=toEn(document.getElementById('l-code').value).replace(/[^0-9]/g,'');
+    if(c.length<4){lerr('کد ۴ رقمی را وارد کنید.','l-code');return;}
+    USER={phone:LTEL,name:'کاربر دیوار'};saveUser();
+    var l=document.getElementById('login');l.classList.add('out');
+    setTimeout(function(){l.remove();},300);
+    MSUB='home';draw();var pf=PENDING;PENDING=null;if(pf){setTimeout(pf,320);}toast('خوش آمدید 👋');
+  }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'){return;}
+  if(e.target.id==='l-tel'){document.getElementById('l-go').click();}
+  if(e.target.id==='l-code'){document.getElementById('l-ok').click();}
+});
+view.addEventListener('click',function(e){
+  if(e.target.closest('.cta')){toast('این تبلیغ نمونه است');return;}
+  var th=e.target.closest('[data-th]');
+  if(th){THEME=th.dataset.th;applyTheme();draw();return;}
+  var dl=e.target.closest('[data-del]');
+  if(dl){if(!window.confirm('این آگهی حذف شود؟')){return;}var k=+dl.dataset.del;if(API.on){var ad0=adOf(k);if(ad0&&ad0.sid){API.del(ad0).then(function(ok){if(ok){ADS=ADS.filter(function(x){return x.i!==k;});toast('آگهی حذف شد');draw();}else{toast('حذف آگهی ناموفق بود');}});return;}}for(var j=0;j<ADS.length;j++){if(ADS[j].i===k){ADS.splice(j,1);break;}}toast('آگهی حذف شد');draw();return;}
+  var m=e.target.closest('[data-m]');
+  if(!m){return;}
+  var v=m.dataset.m;
+  if(v==='home'||v==='my'||v==='saved'){MSUB=v;draw();}
+  else if(v==='name'){openName();}
+  
+  
+  else if(v==='out'){logout();}
+});
+bd.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.id==='ipop'||t.id==='ip-x'||t.id==='npop'||t.id==='nm-x'){var p=document.getElementById(t.id.charAt(0)==='i'?'ipop':'npop');if(p){p.remove();}return;}
+  if(t.id==='nm-ok'){
+    var nv=document.getElementById('nm').value.trim();
+    if(nv.length<2){showErr('لطفاً نام را بنویسید (حداقل ۲ حرف).','nm');return;}
+    USER.name=nv;saveUser();document.getElementById('npop').remove();toast('نام شما ذخیره شد');draw();
+  }
+});
+var SHR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>';
+function openDetail1(k){
+  openDetail0(k);
+  var a=adOf(k);
+  if(!a||!sheet.firstElementChild){return;}
+  var bm=document.getElementById('d-bm');
+  if(bm){bm.insertAdjacentHTML('beforebegin','<button type="button" class="shr" id="d-share" aria-label="اشتراک‌گذاری">'+SHR+'</button>');}
+  var sim=ADS.filter(function(x){return x.c===a.c&&x.i!==a.i;}).slice(0,0),body=sheet.querySelector('.dbody');
+  if(body&&sim.length){body.insertAdjacentHTML('beforeend','<h3 class="dh">آگهی‌های مشابه</h3><div class="sim">'+sim.map(function(x){return '<div class="sc" data-sk="'+x.i+'"><div class="t">'+(x.img?'<img src="'+x.img+'" alt="">':x.e)+'</div><p>'+esc(x.t)+'</p><b>'+x.p+'</b></div>';}).join('')+'</div>');}
+}
+sheet.addEventListener('click',function(e){
+  var sk=e.target.closest('[data-sk]');
+  if(sk){openDetail(+sk.dataset.sk);return;}
+  if(e.target.closest('#d-share')){
+    var a=adOf(curK);
+    if(a&&navigator.share){navigator.share({title:a.t,text:a.t+' — '+a.p,url:location.href}).catch(function(){});}
+    else{toast('اشتراک‌گذاری در این پیش‌نمایش فعال نیست');}
+  }
+});
+
+var FAQ=[['چطور آگهی ثبت کنم؟','از تب «ثبت آگهی» شهر و دسته‌بندی را انتخاب کنید، عنوان و قیمت را بنویسید، عکس بگذارید و «ثبت آگهی» را بزنید.'],['چطور آگهی‌ام را حذف کنم؟','در «دیوار من» وارد «آگهی‌های من» شوید و روی «حذف آگهی» بزنید.'],['چطور کلاهبرداری را گزارش کنم؟','در صفحهٔ آگهی روی «گزارش آگهی» بزنید و دلیل را انتخاب کنید.'],['چرا نباید پیش‌پرداخت بدهم؟','کلاهبرداران معمولاً پیش‌پرداخت می‌خواهند. همیشه کالا را از نزدیک ببینید و بعد پرداخت کنید.'],['چطور شماره‌ام را تغییر دهم؟','از حساب خارج شوید و با شمارهٔ جدید دوباره وارد شوید.']];
+var RULES2='<div class="doc"><div class="sh2" style="padding-inline:0">قوانین ثبت آگهی</div><ul><li>هر آگهی فقط برای یک کالا یا خدمت است.</li><li>عنوان، قیمت و عکس باید واقعی باشد.</li><li>شمارهٔ تماس باید صحیح و فعال باشد.</li><li>ثبت آگهی تکراری ممنوع است.</li></ul><div class="sh2" style="padding-inline:0">موارد ممنوع</div><ul><li>فروش مواد مخدر، اسلحه و کالای قاچاق.</li><li>کالای سرقتی یا تقلبی.</li><li>کلاهبرداری، فریب و اطلاعات نادرست.</li><li>محتوای نامناسب یا توهین‌آمیز.</li></ul><div class="sh2" style="padding-inline:0">حریم خصوصی</div><ul><li>شمارهٔ شما فقط برای تماس در آگهی استفاده می‌شود.</li><li>اطلاعات شما به کسی فروخته نمی‌شود.</li><li>هر زمان می‌توانید حساب خود را حذف کنید.</li></ul><div class="nt">این متن نمونه است و قبل از انتشار واقعی باید با مشاور حقوقی نهایی شود.</div></div>';
+var CONDS=[['نوع همکاری',['تمام‌وقت','پاره‌وقت','دورکاری'],'معاش ماهانه (افغانی)'],['نوع معامله',['فروشی','رهن کامل','کرایه'],'مبلغ (افغانی)']];
+for(var q=2;q<7;q++){CONDS.push(['وضعیت',['نو','در حد نو','کارکرده'],'قیمت (افغانی)']);}
+function setCond(i){
+  COND='';
+  var w=document.getElementById('f-cond'),p=document.getElementById('f-price');
+  if(!w){return;}
+  if(i===''){w.parentNode.firstChild.nodeValue='وضعیت';w.innerHTML='<span class="hintx">اول دسته‌بندی را انتخاب کنید</span>';p.parentNode.firstChild.nodeValue='قیمت (افغانی)';return;}
+  var c=CONDS[+i];
+  w.parentNode.firstChild.nodeValue=c[0];
+  p.parentNode.firstChild.nodeValue=c[2];
+  w.innerHTML=c[1].map(function(t){return '<button type="button" data-cond="'+t+'">'+t+'</button>';}).join('');
+}
+view.addEventListener('change',function(e){
+  if(e.target.id==='f-cat'){setCond(e.target.value);}
+  var nt=e.target.dataset&&e.target.dataset.nt;
+  if(nt){USER.prefs=USER.prefs||{msg:true,promo:false};USER.prefs[nt]=e.target.checked;saveUser();}
+  if((e.target.id==='e-photo'||e.target.id==='p-photo')&&e.target.files[0]){
+    resizeImg(e.target.files[0],function(u){USER.photo=u;saveUser();var a=document.querySelector('.eav');if(a){a.innerHTML='<img src="'+u+'" alt="">';}if(MSUB==='home'){draw();}toast('عکس پروفایل تغییر کرد');});
+  }
+});
+function resizeImg(file,cb){
+  var r=new FileReader();
+  r.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var s=160,c=document.createElement('canvas');c.width=c.height=s;
+      var x=c.getContext('2d'),m=Math.min(im.width,im.height);
+      x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);
+      cb(c.toDataURL('image/jpeg',0.8));
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+function avHTML(c){return '<div class="'+c+'">'+(safeSrc(USER.photo)?'<img src="'+safeSrc(USER.photo)+'" alt="">':esc(USER.name.charAt(0)))+'</div>';}
+function mrow(m,i,t,red){return '<button class="mrow'+(red?' red':'')+'" data-m="'+m+'"><span>'+i+'</span>'+t+'</button>';}
+function mineHTML(){
+  var own=ADS.filter(function(a){return a.mine;}),sv=ADS.filter(function(a){return SAVED[a.i];});
+  var th=[['auto','خودکار'],['light','روشن'],['dark','تیره']].map(function(x){return '<button type="button" data-th="'+x[0]+'" class="'+(THEME===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('');
+  if(MSUB==='my'){return subBar('آگهی‌های من')+(own.length?own.map(function(a){return '<div class="own">'+adHTML(a)+'<button type="button" class="del" data-del="'+a.i+'">حذف آگهی</button></div>';}).join(''):'<div class="soon">هنوز آگهی ثبت نکرده‌اید.<br>از تب «ثبت آگهی» شروع کنید.</div>');}
+  if(MSUB==='saved'){return subBar('نشان‌شده‌ها')+(sv.length?sv.map(function(a){return adHTML(a);}).join(''):'<div class="soon">آگهی نشان‌شده‌ای ندارید.<br>در صفحهٔ هر آگهی روی 🔖 بزنید.</div>');}
+  if(MSUB==='edit'){
+    return subBar('ویرایش پروفایل')+'<div class="pf"><div class="eavw"><label for="e-photo">'+avHTML('eav')+'</label><input type="file" id="e-photo" accept="image/jpeg,image/png,image/webp,image/gif" hidden><div class="ebt"><label class="lnk" for="e-photo">تغییر عکس</label>'+(USER.photo?'<button type="button" class="lnk" data-m="rmphoto">حذف عکس</button>':'')+'</div></div>'+
+    '<label class="fld">نام<input id="e-name" maxlength="30" value="'+esc(USER.name)+'"></label>'+
+    '<label class="fld">شهر<select id="e-city"><option value="">انتخاب کنید</option>'+CITY.map(function(c){return '<option'+(USER.city===c?' selected':'')+'>'+c+'</option>';}).join('')+'</select></label>'+
+    '<label class="fld">دربارهٔ من (اختیاری)<textarea id="e-bio" maxlength="120" placeholder="چند کلمه دربارهٔ خودتان بنویسید">'+esc(USER.bio||'')+'</textarea></label>'+
+    '<label class="fld">'+(USER.email?'ایمیل<input dir="ltr" value="'+esc(USER.email)+'" readonly>':'شماره موبایل<div class="tel"><span>+93</span><input value="'+esc(USER.phone)+'" readonly></div>')+'</label><button type="button" class="submit" id="e-save">ذخیره تغییرات</button></div>';
+  }
+  if(MSUB==='settings'){
+    var pr=USER.prefs||{msg:true,promo:false};
+    return subBar('تنظیمات')+'<div class="sh2">ظاهر</div><div class="trow"><span>🌗</span>ظاهر برنامه<div class="seg">'+th+'</div></div>'+
+    '<div class="sh2">اعلان‌ها</div><div class="trow"><span>💬</span>پیام‌های جدید<label class="sw"><input type="checkbox" data-nt="msg"'+(pr.msg?' checked':'')+'><i></i></label></div>'+
+    '<div class="trow"><span>🏷️</span>پیشنهادها و تخفیف‌ها<label class="sw"><input type="checkbox" data-nt="promo"'+(pr.promo?' checked':'')+'><i></i></label></div>'+
+    '<div class="sh2">عمومی</div>'+mrow('lang','🌐','زبان: فارسی (دری)')+mrow('delacc','🗑️','حذف حساب',1);
+  }
+  if(MSUB==='support'){
+    return subBar('پشتیبانی')+'<div class="sh2">سؤال‌های پرتکرار</div>'+FAQ.map(function(f){return '<details class="faq"><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';}).join('')+
+    '<div class="sh2">پیام به پشتیبانی</div><div class="pf"><label class="fld">موضوع<select id="s-sub"><option>مشکل در ثبت آگهی</option><option>گزارش کلاهبرداری</option><option>مشکل فنی برنامه</option><option>پیشنهاد و انتقاد</option><option>سایر</option></select></label><label class="fld">پیام شما<textarea id="s-txt" maxlength="1000" placeholder="مشکل یا پیشنهاد خود را بنویسید"></textarea></label><button type="button" class="submit" id="s-send">ارسال پیام</button></div>';
+  }
+  if(MSUB==='rules'){return subBar('قوانین و حریم خصوصی')+RULES2;}
+  if(MSUB==='about'){
+    return subBar('دربارهٔ دیوار')+'<div class="abt"><div class="lg">🏷️</div><b>دیوار افغانستان</b><span>نسخهٔ نمونه ۰٫۱</span></div><div class="doc">بازار آنلاین خرید و فروش برای مردم افغانستان. آگهی بگذارید، به سرعت مشتری پیدا کنید و بین هزاران آگهی جستجو کنید.<ul><li>آگهی رایگان در ۸ دسته‌بندی</li><li>گفتگو مستقیم با آگهی‌دهنده</li><li>جستجو و فیلتر بر اساس شهر و قیمت</li></ul></div>'+mrow('rules','📜','قوانین و حریم خصوصی')+mrow('invite','📤','دعوت دوستان');
+  }
+  return '<div class="prof"><label class="pavw" for="p-photo">'+avHTML('pav')+'<span class="cam">📷</span></label><input type="file" id="p-photo" accept="image/jpeg,image/png,image/webp,image/gif" hidden>'+'<div class="pinfo"><b>'+esc(USER.name)+'</b><span>'+(USER.email?esc(USER.email):'+93 '+fa(USER.phone))+'</span></div></div>'+
+  '<div class="pstats"><div><b>'+fa(own.length)+'</b><span>آگهی‌های من</span></div><div><b>'+fa(sv.length)+'</b><span>نشان‌شده</span></div><div><b>'+fa(CHATS.length)+'</b><span>گفتگو</span></div></div>'+
+  (IS_ADMIN?mrow('admin','🛠️','پنل مدیریت'):'')+mrow('my','📋','آگهی‌های من')+mrow('saved','🔖','نشان‌شده‌ها')+mrow('edit','👤','ویرایش پروفایل')+mrow('settings','⚙️','تنظیمات')+
+  mrow('safe','🛡️','راهنمای ایمنی خرید و فروش')+mrow('rules','📜','قوانین و حریم خصوصی')+mrow('support','💬','پشتیبانی')+mrow('about','ℹ️','دربارهٔ دیوار')+mrow('invite','📤','دعوت دوستان')+mrow('out','🚪','خروج از حساب',1);
+}
+var INVITE_URL='';   // بعد از انتشار، آدرس سایت را اینجا بگذارید
+function inviteMsg(){return 'سلام! من برای خرید و فروش از «دیوار افغانستان» استفاده می‌کنم. تو هم امتحان کن:';}
+function inviteUrl(){return INVITE_URL||(/^https?:/.test(location.href)?location.href.split('#')[0]:'');}
+function shareApp(){
+  var u=inviteUrl(),full=inviteMsg()+(u?' '+u:''),e=encodeURIComponent;
+  openInfo('دعوت دوستان','<p class="ptxt" style="margin:0 0 10px;padding:0">'+esc(inviteMsg())+'</p><div class="invb">'+
+    (navigator.share?'<button type="button" id="iv-share">اشتراک‌گذاری</button>':'')+
+    '<a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+e(full)+'">واتساپ</a>'+
+    (u?'<a target="_blank" rel="noopener noreferrer" href="https://t.me/share/url?url='+e(u)+'&text='+e(inviteMsg())+'">تلگرام</a>':'')+
+    '<a href="sms:?&body='+e(full)+'">پیامک</a><button type="button" id="iv-copy">کپی پیام</button></div>'+
+    (u?'':'<p class="hintx">آدرس سایت هنوز تنظیم نشده؛ بعد از انتشار خودکار در پیام قرار می‌گیرد.</p>'));
+}
+document.querySelector('.body').addEventListener('click',function(e){
+  if(e.target.closest('#iv-share')){navigator.share({title:'دیوار افغانستان',text:inviteMsg(),url:inviteUrl()||undefined}).catch(function(){});}
+  if(e.target.closest('#iv-copy')){var f=inviteMsg()+(inviteUrl()?' '+inviteUrl():'');
+    if(navigator.clipboard){navigator.clipboard.writeText(f).then(function(){toast('پیام کپی شد');},function(){toast('کپی نشد');});}else{toast('کپی در این مرورگر ممکن نیست');}}
+});
+function openDel(){
+  document.querySelector('.body').insertAdjacentHTML('beforeend','<div class="popbg" id="dpop"><div class="pop"><b>حذف حساب</b><p class="ptxt" style="margin:0;padding:0">با حذف حساب، اطلاعات و آگهی‌های شما برای همیشه پاک می‌شود. مطمئنید؟</p><div class="pbtns"><button type="button" class="pcall" id="dl-ok">حذف حساب</button><button type="button" class="pclose" id="dl-x">انصراف</button></div></div></div>');
+}
+view.addEventListener('click',function(e){
+  var m=e.target.closest('[data-m]');
+  if(m){
+    var v=m.dataset.m;
+    if(['edit','settings','support','rules','about'].indexOf(v)>-1){MSUB=v;draw();return;}
+    if(v==='safe'){openInfo('راهنمای ایمنی خرید و فروش',RULES);return;}
+    if(v==='invite'){shareApp();return;}
+    if(v==='admin'){openAdmin();return;}
+    if(v==='delacc'){openDel();return;}
+    if(v==='rmphoto'){USER.photo='';saveUser();draw();return;}
+    if(v==='lang'){toast('زبان‌های پشتو و انگلیسی به‌زودی اضافه می‌شوند');return;}
+  }
+  if(e.target.closest('#e-save')){
+    var nm=document.getElementById('e-name').value.trim();
+    if(nm.length<2){showErr('لطفاً نام را بنویسید (حداقل ۲ حرف).','e-name');return;}
+    USER.name=nm;USER.city=document.getElementById('e-city').value;USER.bio=document.getElementById('e-bio').value.trim();saveUser();
+    MSUB='home';draw();toast('پروفایل ذخیره شد ✅');return;
+  }
+  if(e.target.closest('#s-send')){
+    var tx=document.getElementById('s-txt');
+    if(tx.value.trim().length<10){showErr('لطفاً پیام خود را کامل‌تر بنویسید (حداقل ۱۰ حرف).','s-txt');return;}
+    tx.value='';toast('پیام شما برای پشتیبانی ارسال شد');
+  }
+});
+bd.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.id==='dpop'||t.id==='dl-x'){var p=document.getElementById('dpop');if(p){p.remove();}return;}
+  if(t.id==='dl-ok'){document.getElementById('dpop').remove();if(API.on){API.deleteAccount().then(logout,function(x){toast(faErr(x.message));});}else{logout();}}
+});
+var OLDC=CITY.slice();
+var NEWMAP=['کابل','هرات','بلخ','قندهار','ننگرهار','کندز','غزنی','بامیان'];
+CITY=['کابل','هرات','بلخ','قندهار','ننگرهار','کندز','غزنی','بغلان','تخار','بدخشان','پروان','میدان وردک','لوگر','پکتیا','پکتیکا','خوست','کنر','نورستان','لغمان','کاپیسا','پنجشیر','بامیان','دایکندی','غور','بادغیس','فاریاب','جوزجان','سرپل','سمنگان','هلمند','نیمروز','فراه','زابل','ارزگان'];
+CG=[[34.5553,69.2075],[34.3529,62.2040],[36.7090,67.1109],[31.6289,65.7372],[34.4415,70.4361],[36.7280,68.8570],[33.5536,68.4173],[35.9453,68.7150],[36.7361,69.5345],[37.1166,70.5792],[35.0136,69.1717],[34.3963,68.8669],[33.9930,69.0260],[33.5974,69.2252],[33.1450,68.7050],[33.3395,69.9204],[34.8737,71.1544],[35.4220,70.9200],[34.6710,70.2080],[35.0198,69.3300],[35.3120,69.5200],[34.8210,67.8270],[33.7220,66.1270],[34.5170,65.2500],[35.2000,63.1330],[35.9211,64.7830],[36.6650,65.7500],[36.2160,65.9330],[36.2610,68.0150],[31.5910,64.3700],[30.9600,61.8600],[32.3740,62.1160],[32.1060,66.9060],[32.6300,65.8740]];
+var JM={'تمام‌وقت':'یک شیفت','پاره‌وقت':'دو شیفت','دورکاری':'توافقی','روزمزد':'توافقی'};
+ADS.forEach(function(a){
+  var j=OLDC.indexOf(a.w);if(j>-1){a.w=NEWMAP[j];}
+  if(a.s==='رهن کامل'){a.s='گروی';}
+  if(a.c===0&&JM[a.s]){a.s=JM[a.s];}
+});
+CONDS[0][1]=['یک شیفت','دو شیفت','توافقی'];
+CONDS[1][1]=['فروشی','گروی','کرایه'];
+cats.push({n:'خوردنی‌ها',e:'🍎'});
+D.push([['زعفران اصل هرات، ۱۰ گرم','بسته‌بندی‌شده',1200],['برنج سنگی ۲۰ کیلویی','بسته‌بندی‌شده',2300],['عسل طبیعی کوهی، ۱ کیلو','بسته‌بندی‌شده',1500],['کشمش سبز هرات، ۵ کیلو','خشک',1100],['روغن نباتی ۵ لیتری','بسته‌بندی‌شده',900],['بادام و پستهٔ مغز، ۲ کیلو','خشک',2600],['چای سبز ممتاز، ۵۰۰ گرم','بسته‌بندی‌شده',450],['انار تازهٔ قندهاری، ۱۰ کیلو','تازه',800]]);
+CONDS.push(['وضعیت',['تازه','بسته‌بندی‌شده','خشک'],'قیمت (افغانی)']);
+EX.push(['زعفران اصل هرات','نوع، وزن، تاریخ تولید و شرایط نگهداری را بنویسید',1200]);
+for(var k3=0;k3<8;k3++){
+  var it3=D[7][k3],i3=ADS.length,d3=(i3*13)%29;
+  ADS.push({c:7,e:cats[7].e,t:it3[0],s:it3[1],p:money(it3[2])+' افغانی',w:NEWMAP[(7+k3)%8],n:fa((7+k3)%5+1),i:i3,pr:it3[2],d:d3,t2:d3===0?'امروز':fa(d3)+' روز پیش'});
+}
+var SIMG=[];
+function supImgHTML(){
+  var s=SIMG.map(function(u,i){return '<div class="pimg"><img src="'+u+'" alt=""><button type="button" data-sx="'+i+'" aria-label="حذف">✕</button></div>';}).join('');
+  if(SIMG.length<3){s+='<label class="add"><span style="font-size:22px">📷</span>افزودن عکس<input type="file" id="s-file" accept="image/jpeg,image/png,image/webp,image/gif"></label>';}
+  return s;
+}
+function supPhoto(){
+  SIMG=[];
+  var t=document.getElementById('s-txt');
+  if(!t){return;}
+  t.parentNode.insertAdjacentHTML('afterend','<div class="fld">عکس (اختیاری، تا ۳ عکس)<div class="phbox" id="s-img">'+supImgHTML()+'</div></div>');
+}
+view.addEventListener('change',function(e){
+  if(e.target.id==='s-file'&&e.target.files[0]){
+    if(SIMG.length<3){SIMG.push(URL.createObjectURL(e.target.files[0]));}
+    document.getElementById('s-img').innerHTML=supImgHTML();
+  }
+});
+view.addEventListener('click',function(e){
+  var x=e.target.closest('[data-sx]');
+  if(x){SIMG.splice(+x.dataset.sx,1);document.getElementById('s-img').innerHTML=supImgHTML();return;}
+  if(e.target.closest('#s-send')){
+    var t=document.getElementById('s-txt');
+    if(t&&t.value===''){SIMG=[];document.getElementById('s-img').innerHTML=supImgHTML();}
+  }
+});
+cats[7].e='🌾';
+var FE=['🌸','🌾','🍯','🍇','🫒','🥜','🍵','🍎'],fk=0;
+ADS.forEach(function(a){if(a.c===7){a.e=FE[fk++%8];}});
+function phHTML(){
+  var s='';
+  for(var i=0;i<4;i++){
+    if(PH[i]){s+='<div class="pimg"><img src="'+PH[i]+'" alt=""><button type="button" data-rm="'+i+'" aria-label="حذف">✕</button>'+(i===0?'<span class="cov">عکس اصلی</span>':'')+'</div>';}
+    else if(i===PH.length){s+='<label class="add on"><span style="font-size:22px">📷</span>'+(i===0?'عکس اصلی':'عکس '+fa(i+1))+'<input type="file" id="f-ph" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label>';}
+    else{s+='<div class="add dis"><span style="font-size:18px">📷</span>عکس '+fa(i+1)+'</div>';}
+  }
+  return s;
+}
+function drawPH(){
+  document.getElementById('ph').innerHTML=phHTML();
+  var c=document.getElementById('phc');if(c){c.textContent=fa(PH.length)+' از ۴';}
+}
+function phLabel(){
+  var b=document.getElementById('ph');
+  if(!b){return;}
+  b.parentNode.firstChild.nodeValue='عکس‌ها (تا ۴ عکس)';
+  b.insertAdjacentHTML('beforebegin','<div class="phint">عکس اول، عکس اصلی آگهی است. تا ۴ عکس می‌توانید بگذارید. <b id="phc">۰ از ۴</b></div>');
+}
+function openDetail(k){
+  openDetail1(k);
+  var a=adOf(k),ml=sheet.querySelector('.maplink');
+  if(a&&ml){
+    var lab=a.w+(a.area?'، '+a.area:'');
+    ml.outerHTML='<a class="mapcard" target="_blank" rel="noopener noreferrer" href="'+ml.href.replace(/&/g,'&amp;')+'"><span class="mpin">📍</span><span class="mlab">'+esc(lab)+'</span><span class="mgo">باز کردن در نقشه ›</span></a>';
+  }
+}
+var PENDING=null;
+function gate(msg,fn){if(USER){fn();}else{PENDING=fn;showLogin(msg);}}
+function showLogin(why){
+  var l=document.getElementById('login');if(l){l.remove();}
+  document.body.insertAdjacentHTML('beforeend','<div class="login" id="login"><button type="button" class="lx" id="l-skip" aria-label="بستن">✕</button><div class="lcard"><div class="llogo">🏷️</div><h1>ورود یا ثبت‌نام</h1>'+(why?'<p class="lwhy">'+why+'</p>':'')+'<div id="lbody" class="lcard" style="max-width:none"></div></div></div>');
+  loginStep1();
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#l-skip')){
+    PENDING=null;
+    var l=document.getElementById('login');
+    if(l){l.classList.add('out');setTimeout(function(){l.remove();},300);}
+  }
+});
+var GM={2:'برای ثبت آگهی باید وارد شوید یا ثبت‌نام کنید.',3:'برای دیدن و ارسال پیام باید وارد شوید یا ثبت‌نام کنید.',4:'برای ورود به حساب خود، وارد شوید یا ثبت‌نام کنید.'};
+nav.addEventListener('click',function(e){
+  var b=e.target.closest('button');
+  if(!b||USER){return;}
+  var i=+b.dataset.i;
+  if(i>=2){
+    e.stopPropagation();
+    gate(GM[i],function(){cur=i;filt=-1;draw();});
+  }
+},true);
+var DM={'#d-chat':'برای چت با آگهی‌دهنده باید وارد شوید یا ثبت‌نام کنید.','.dcall':'برای دیدن شماره تماس باید وارد شوید یا ثبت‌نام کنید.','#d-bm':'برای نشان‌کردن آگهی باید وارد شوید یا ثبت‌نام کنید.','#d-rep':'برای گزارش آگهی باید وارد شوید یا ثبت‌نام کنید.'};
+sheet.addEventListener('click',function(e){
+  if(USER){return;}
+  var t=e.target.closest('#d-chat,.dcall,#d-bm,#d-rep');
+  if(!t){return;}
+  e.preventDefault();e.stopPropagation();
+  var sel=t.id?'#'+t.id:'.dcall';
+  gate(DM[sel],function(){var el=sheet.querySelector(sel);if(el){el.click();}});
+},true);
+ADS.forEach(function(a){if(a.t.indexOf('ساعت مچی')>-1){a.t=a.t.replace('ساعت مچی','ساعت دستی');}});
+EX[5][0]=EX[5][0].replace('ساعت مچی','ساعت دستی');
+function loginStep1(){
+  if(API.on){loginStepEmail();return;}
+  document.getElementById('lbody').innerHTML='<p>برای ادامه، شماره موبایل خود را وارد کنید</p><div class="tel" id="l-telw"><span>+93</span><input id="l-tel" maxlength="14" inputmode="tel" placeholder="7xx xxx xxx" autocomplete="off"></div><label class="lchk" id="l-accw"><input type="checkbox" id="l-acc"><span>قوانین و حریم خصوصی را خوانده‌ام و می‌پذیرم. <button type="button" class="lnk" id="l-rules">مطالعهٔ قوانین</button></span></label><div class="lerr" id="l-err"></div><button type="button" class="submit" id="l-go">ادامه</button>';
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#l-rules')){
+    var l=document.getElementById('login');
+    if(l&&!document.getElementById('lrp')){l.insertAdjacentHTML('beforeend','<div class="lrp" id="lrp"><div class="sh"><button type="button" class="back" id="lr-x" aria-label="بازگشت">'+arrow+'</button><b>قوانین و حریم خصوصی</b></div><div class="lrb">'+RULES2+'</div></div>');}
+    return;
+  }
+  if(e.target.closest('#lr-x')){var p=document.getElementById('lrp');if(p){p.remove();}}
+});
+EX[5][0]='ساعت دستی مردانه';
+ADS.forEach(function(a){if(a.t.indexOf(' سیکو')>-1){a.t=a.t.replace(' سیکو','');}});
+var maxVH=window.visualViewport?visualViewport.height:innerHeight,kbWas=false;
+function kbCheck(){
+  var h=window.visualViewport?visualViewport.height:innerHeight;
+  if(h>maxVH){maxVH=h;}
+  if(h<maxVH-120){kbWas=true;return;}
+  if(kbWas){
+    kbWas=false;kb=false;
+    var a=document.activeElement;
+    if(a&&a!==document.body&&a.blur){a.blur();}
+    if(!sheet.innerHTML.trim()){nav.style.display='';}
+  }
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',kbCheck);}
+window.addEventListener('resize',kbCheck);
+nav.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&+b.dataset.i===4){MSUB='home';}},true);
+
+/* ===== photos: accept only images, auto-shrink each to under 1 MB (also strips EXIF/GPS metadata) ===== */
+var IMG_OK=['image/jpeg','image/png','image/webp','image/gif'],MAXIN=25*1024*1024,MAXOUT=950*1024;
+function loadImg(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){URL.revokeObjectURL(u);ok(im);};im.onerror=function(){URL.revokeObjectURL(u);no();};im.src=u;});}
+function toBlob(c,q){return new Promise(function(ok){c.toBlob(ok,'image/jpeg',q);});}
+async function shrink(f){
+  if(f.type==='image/gif'&&f.size<=MAXOUT){return {file:f};}
+  var im=await loadImg(f),m=1800,out=null;
+  for(var t=0;t<8&&!out;t++){
+    var sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
+    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    for(var q=0.88;q>=0.45&&!out;q-=0.14){var b=await toBlob(c,q);if(b&&b.size<=MAXOUT){out=b;}}
+    m=Math.round(m*0.75);
+  }
+  if(!out){throw new Error('big');}
+  return {file:new File([out],(f.name.replace(/\.[^.]+$/,'')||'photo')+'.jpg',{type:'image/jpeg'}),flat:f.type==='image/gif'};
+}
+document.addEventListener('change',function(e){
+  var el=e.target;
+  if(!el||el.type!=='file'||!el.files||!el.files.length||el._ok){return;}
+  e.stopImmediatePropagation();
+  var list=[].slice.call(el.files);
+  if(list.some(function(f){return IMG_OK.indexOf(f.type)<0;})){el.value='';toast('فقط عکس مجاز است (JPG، PNG، WebP، GIF)');return;}
+  if(list.some(function(f){return f.size>MAXIN;})){el.value='';toast('حجم عکس خیلی زیاد است (حداکثر ۲۵ مگابایت)');return;}
+  toast('در حال آماده‌سازی عکس…');
+  Promise.all(list.map(shrink)).then(function(r){
+    var dt=new DataTransfer();r.forEach(function(x){dt.items.add(x.file);});
+    el.files=dt.files;el._ok=true;
+    el.dispatchEvent(new Event('change',{bubbles:true}));el._ok=false;
+    if(r.some(function(x){return x.flat;})){toast('گیف بزرگ‌تر از ۱ مگابایت بود و به عکس ثابت تبدیل شد');}
+  }).catch(function(){el.value='';toast('این عکس خوانده نشد؛ عکس دیگری انتخاب کنید');});
+},true);
+
+/* ===== exact location (optional): GPS or pick on map ===== */
+function geoStatus(){
+  var st=document.getElementById('f-gst');if(!st){return;}
+  st.innerHTML=GEO?'✅ موقعیت دقیق ثبت شد <button type="button" class="lnk" id="f-gclr">حذف موقعیت</button>':'اگر ثبت کنید، موقعیت دقیق شما در آگهی دیده می‌شود. خالی گذاشتن آن اشکالی ندارد.';
+}
+var MP=null,mpd=null;
+function mpPx(lat,lng,z){var n=256*Math.pow(2,z),r=lat*Math.PI/180;return {x:(lng+180)/360*n,y:(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n};}
+function mpLL(x,y,z){var n=256*Math.pow(2,z);return {lng:x/n*360-180,lat:Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI};}
+function mpRender(){
+  var m=document.getElementById('mp-map'),L=document.getElementById('mp-layer');if(!m||!MP){return;}
+  var w=m.clientWidth,h=m.clientHeight,c=mpPx(MP.lat,MP.lng,MP.z),tx0=c.x-w/2,ty0=c.y-h/2,n=Math.pow(2,MP.z),html='';
+  for(var ty=Math.floor(ty0/256)-1;ty<=Math.floor((ty0+h)/256)+1;ty++){
+    if(ty<0||ty>=n){continue;}
+    for(var tx=Math.floor(tx0/256)-1;tx<=Math.floor((tx0+w)/256)+1;tx++){
+      html+='<img alt="" referrerpolicy="origin" draggable="false" style="left:'+Math.round(tx*256-tx0)+'px;top:'+Math.round(ty*256-ty0)+'px" src="https://tile.openstreetmap.org/'+MP.z+'/'+(((tx%n)+n)%n)+'/'+ty+'.png">';
+    }
+  }
+  L.style.transform='';L.innerHTML=html;
+}
+function openPicker(){
+  var b=document.querySelector('.body');if(b.querySelector('#mpick')){return;}
+  var ci=CITY.indexOf(document.getElementById('f-city').value);
+  var st=GEO||(ci>-1?{lat:CG[ci][0],lng:CG[ci][1]}:{lat:34.5553,lng:69.2075});
+  MP={lat:st.lat,lng:st.lng,z:GEO?16:13};
+  b.insertAdjacentHTML('beforeend','<div class="mpick" id="mpick"><div class="sh"><button type="button" class="back" id="mp-x" aria-label="بازگشت">'+arrow+'</button><b>موقعیت را روی نقشه انتخاب کنید</b></div><div class="mpmap" id="mp-map"><div class="mplayer" id="mp-layer"></div><div class="mppin">📍</div><div class="mpzoom"><button type="button" id="mp-in" aria-label="بزرگ‌نمایی">+</button><button type="button" id="mp-out" aria-label="کوچک‌نمایی">−</button></div><div class="mpattr">© OpenStreetMap</div></div><div class="mpbar"><div class="phint">نقشه را بکشید تا نوک سنجاق روی محل دقیق قرار بگیرد.</div><button type="button" class="submit" id="mp-ok">تأیید موقعیت</button></div></div>');
+  mpRender();
+}
+document.addEventListener('pointerdown',function(e){
+  var m=e.target.closest&&e.target.closest('#mp-map');if(!m||e.target.closest('.mpzoom')){return;}
+  mpd={x:e.clientX,y:e.clientY};try{m.setPointerCapture(e.pointerId);}catch(x){}
+});
+document.addEventListener('pointermove',function(e){
+  if(!mpd){return;}var L=document.getElementById('mp-layer');
+  if(L){L.style.transform='translate('+(e.clientX-mpd.x)+'px,'+(e.clientY-mpd.y)+'px)';}
+});
+function mpEnd(e){
+  if(!mpd){return;}var dx=e.clientX-mpd.x,dy=e.clientY-mpd.y;mpd=null;if(!MP){return;}
+  var c=mpPx(MP.lat,MP.lng,MP.z),q=mpLL(c.x-dx,c.y-dy,MP.z);
+  MP.lat=Math.max(-84,Math.min(84,q.lat));MP.lng=q.lng;mpRender();
+}
+document.addEventListener('pointerup',mpEnd);document.addEventListener('pointercancel',mpEnd);
+view.addEventListener('click',function(e){
+  if(e.target.closest('#f-map')){openPicker();return;}
+  if(e.target.closest('#f-gclr')){GEO=null;geoStatus();}
+});
+bd.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('#mp-x')){var p=document.getElementById('mpick');if(p){p.remove();}MP=null;return;}
+  if(t.closest('#mp-in')&&MP){MP.z=Math.min(18,MP.z+1);mpRender();return;}
+  if(t.closest('#mp-out')&&MP){MP.z=Math.max(3,MP.z-1);mpRender();return;}
+  if(t.closest('#mp-ok')&&MP){GEO={lat:+MP.lat.toFixed(5),lng:+MP.lng.toFixed(5)};var p2=document.getElementById('mpick');if(p2){p2.remove();}MP=null;geoStatus();}
+});
+
+/* ===== phone/browser Back button closes the top-most screen instead of leaving the app ===== */
+(function(){
+  function q(id){return document.getElementById(id);}
+  function closeTop(){
+    var el;
+    if((el=q('mpick'))){el.remove();MP=null;return true;}
+    if((el=q('lrp'))){el.remove();return true;}
+    if((el=q('login'))){var x=q('l-skip');if(x){x.click();}else{el.remove();}return true;}
+    if(q('rpop')){closeRep();return true;}
+    var ids=['bpop','pop','ipop','npop','dpop'];
+    for(var i=0;i<ids.length;i++){if((el=q(ids[i]))){el.remove();return true;}}
+    if((el=q('admp'))){el.remove();return true;}
+    if(sheet.firstElementChild){var bk=sheet.querySelector('#c-back,.back');if(bk){bk.click();}else{sheet.innerHTML='';hdr.style.display='';nav.style.display='';}return true;}
+    if(cur===4&&MSUB!=='home'){MSUB='home';draw();return true;}
+    if(cur===0&&filt>=0){filt=-1;draw();return true;}
+    if(cur!==0){cur=0;filt=-1;draw();return true;}
+    return false;
+  }
+  try{history.replaceState({dv:0},'');history.pushState({dv:1},'');}catch(x){return;}
+  window.addEventListener('popstate',function(){
+    if(closeTop()){try{history.pushState({dv:1},'');}catch(x){}}else if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App){Capacitor.Plugins.App.exitApp();}else{history.back();}
+  });
+})();
+// TODO قبل از انتشار: شمارهٔ نمونهٔ +93770123xxx در تابع showFake را حذف کنید.
+
+/* ================= اتصال به بک‌اند (Supabase) =================
+   بعد از ساخت پروژه در Supabase، این دو مقدار را پر کنید.
+   اگر خالی بمانند، برنامه مثل قبل در حالت «نمونه» کار می‌کند. */
+var SB_URL='';              // مثال: https://abcdxyz.supabase.co
+var SB_KEY='';              // کلید عمومی (anon / publishable) - مخفی نیست و امن است
+var SHOW_SAMPLES=false;     // true = آگهی‌های نمونه کنار آگهی‌های واقعی هم نمایش داده شوند
+var SAMPLES=ADS.slice(),ADID=100000;
+
+function faErr(m){
+  m=String(m||'');
+  if(/[\u0600-\u06FF]/.test(m)){return m;}
+  var l=m.toLowerCase();
+  if(/rate_limit/.test(l)){return 'به سقف ثبت آگهی امروز رسیده‌اید؛ فردا دوباره امتحان کنید.';}
+  if(/blocked/.test(l)){return 'حساب شما مسدود شده است.';}
+  if(/posting_disabled/.test(l)){return 'ثبت آگهی جدید موقتاً غیرفعال است.';}
+  if(/user_not_found/.test(l)){return 'کاربری با این ایمیل پیدا نشد؛ اول باید در برنامه ثبت‌نام کند.';}
+  if(/forbidden/.test(l)){return 'دسترسی مدیر ندارید.';}
+  if(/invalid login|invalid_credentials/.test(l)){return 'ایمیل یا رمز عبور درست نیست.';}
+  if(/already|exists/.test(l)){return 'این ایمیل قبلاً ثبت شده؛ وارد شوید.';}
+  if(/not confirmed/.test(l)){return 'ابتدا ایمیل خود را تأیید کنید.';}
+  if(/rate|too many|over_/.test(l)){return 'تلاش‌ها زیاد بود؛ چند دقیقه بعد دوباره امتحان کنید.';}
+  if(/weak|password/.test(l)){return 'رمز عبور ضعیف است؛ رمز قوی‌تری بگذارید.';}
+  if(/failed to fetch|network|load failed/.test(l)){return 'اتصال اینترنت یا سرور برقرار نیست.';}
+  return 'خطا: '+m.slice(0,80);
+}
+
+var API=(function(){
+  var A={on:!!(SB_URL&&SB_KEY),sess:null};
+  function H(tok,extra){var h={apikey:SB_KEY};if(tok){h.Authorization='Bearer '+tok;}for(var k in extra){h[k]=extra[k];}return h;}
+  async function raw(path,o,tok){
+    o=o||{};var h=H(tok,o.headers||{}),body=o.body;
+    if(o.json!==undefined){h['Content-Type']='application/json';body=JSON.stringify(o.json);}
+    return fetch(SB_URL+path,{method:o.method||'GET',headers:h,body:body});
+  }
+  async function msg(r){var j={};try{j=await r.json();}catch(x){}return j.error_code||j.msg||j.message||j.error_description||j.error||('خطا '+r.status);}
+  A.setSess=function(j){
+    A.sess=(j&&j.access_token)?{access_token:j.access_token,refresh_token:j.refresh_token,uid:(j.user&&j.user.id)||(A.sess&&A.sess.uid),email:(j.user&&j.user.email)||(A.sess&&A.sess.email)||''}:null;
+    try{if(A.sess){localStorage.setItem('dvsess',JSON.stringify(A.sess));}else{localStorage.removeItem('dvsess');}}catch(x){}
+  };
+  async function refresh(){
+    if(!A.sess||!A.sess.refresh_token){return false;}
+    var r=await raw('/auth/v1/token?grant_type=refresh_token',{method:'POST',json:{refresh_token:A.sess.refresh_token}});
+    if(!r.ok){A.setSess(null);return false;}
+    A.setSess(await r.json());return true;
+  }
+  A.req=async function(path,o){
+    var r=await raw(path,o,A.sess&&A.sess.access_token);
+    if(r.status===401&&A.sess&&await refresh()){r=await raw(path,o,A.sess.access_token);}
+    return r;
+  };
+  A.signIn=async function(email,pw){
+    var r=await raw('/auth/v1/token?grant_type=password',{method:'POST',json:{email:email,password:pw}});
+    if(!r.ok){throw new Error(await msg(r));}A.setSess(await r.json());
+  };
+  A.signUp=async function(email,pw){
+    var r=await raw('/auth/v1/signup',{method:'POST',json:{email:email,password:pw}});
+    if(!r.ok){throw new Error(await msg(r));}
+    var j=await r.json();if(!j.access_token){return false;}A.setSess(j);return true;
+  };
+  A.signOut=async function(){if(A.sess){try{await A.req('/auth/v1/logout',{method:'POST'});}catch(x){}}A.setSess(null);};
+  A.loadMe=async function(){
+    var u=A.sess.uid,r=await A.req('/rest/v1/profiles?id=eq.'+u+'&select=name,city,bio,photo,prefs'),p={};
+    if(r.ok){p=(await r.json())[0]||{};}
+    var pf=p.prefs&&typeof p.prefs==='object'?p.prefs:{};
+    USER={id:u,email:A.sess.email||'',phone:'',name:p.name||'کاربر دیوار',city:p.city||'',bio:p.bio||'',
+      photo:/^data:image\/jpeg;base64,/.test(p.photo||'')?p.photo:'',prefs:{msg:pf.msg!==false,promo:!!pf.promo}};
+    var r2=await A.req('/rest/v1/saved?select=ad_id');
+    if(r2.ok){(await r2.json()).forEach(function(x){SAVED[-x.ad_id]=true;});}
+    IS_ADMIN=await A.isAdmin();
+  };
+  var pt=0;
+  A.syncProfile=function(){
+    clearTimeout(pt);
+    pt=setTimeout(function(){
+      if(!A.sess||!USER){return;}
+      A.req('/rest/v1/profiles?id=eq.'+A.sess.uid,{method:'PATCH',json:{name:USER.name,city:USER.city||null,bio:USER.bio||null,
+        photo:(USER.photo&&USER.photo.length<=80000)?USER.photo:null,prefs:USER.prefs||{msg:true,promo:false}}})
+        .then(function(r){if(!r.ok){toast('ذخیرهٔ پروفایل در سرور ناموفق بود');}});
+    },600);
+  };
+  var BASE='id,user_id,title,category,city,area,price,status_text,description,lat,lng,images,created_at',PUB=SB_URL+'/storage/v1/object/public/ads/';
+  A.rel=function(u){return String(u).indexOf(PUB)===0?String(u).slice(PUB.length):'';};
+  A.loadAds=async function(){
+    var r=await A.req('/rest/v1/ads?select='+BASE+(A.sess?',tel':'')+'&order=created_at.desc&limit=200');
+    if(!r.ok){toast('بارگذاری آگهی‌ها ناموفق بود');return false;}
+    var now=Date.now(),srv=(await r.json()).map(function(x){
+      var c=+x.category,d=Math.max(0,Math.floor((now-new Date(x.created_at).getTime())/86400000));
+      var im=(x.images||[]).map(function(p){return PUB+p;});
+      return {c:c,e:(cats[c]||cats[0]).e,t:x.title,s:x.status_text,p:(c===0?'معاش: ':'')+money(x.price)+' افغانی',w:x.city,area:x.area||'',
+        geo:(x.lat!=null&&x.lng!=null)?{lat:x.lat,lng:x.lng}:null,n:im.length?fa(im.length):'',img:im[0]||'',imgs:im,i:-x.id,sid:x.id,
+        pr:x.price,d:d,t2:d===0?'امروز':(d===1?'دیروز':fa(d)+' روز پیش'),tel:x.tel||'',desc:x.description||'',mine:!!(A.sess&&x.user_id===A.sess.uid)};
+    });
+    ADS=srv.concat(SHOW_SAMPLES?SAMPLES:[]);return true;
+  };
+  A.rmFiles=async function(paths){
+    paths=paths.filter(Boolean);if(!paths.length){return;}
+    try{await A.req('/storage/v1/object/ads',{method:'DELETE',json:{prefixes:paths}});}catch(x){}
+  };
+  A.create=async function(o){
+    if(!A.sess){throw new Error('لطفاً دوباره وارد شوید.');}
+    var paths=[],ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
+    try{
+      for(var i=0;i<o.imgs.length;i++){
+        var b=await (await fetch(o.imgs[i])).blob();
+        var p=A.sess.uid+'/'+Date.now().toString(36)+'-'+i+'-'+Math.random().toString(36).slice(2,8)+'.'+(ext[b.type]||'jpg');
+        var r=await A.req('/storage/v1/object/ads/'+p,{method:'POST',body:b,headers:{'Content-Type':b.type||'image/jpeg','x-upsert':'false'}});
+        if(!r.ok){throw new Error(await msg(r));}
+        paths.push(p);
+      }
+      var r2=await A.req('/rest/v1/ads',{method:'POST',headers:{Prefer:'return=minimal'},json:{title:o.t,category:o.c,city:o.w,area:o.area||null,
+        price:o.pr,status_text:o.s,description:o.desc||null,tel:o.tel,lat:o.geo?o.geo.lat:null,lng:o.geo?o.geo.lng:null,images:paths}});
+      if(!r2.ok){throw new Error(await msg(r2));}
+    }catch(x){await A.rmFiles(paths);throw x;}
+  };
+  A.del=async function(ad){
+    var r=await A.req('/rest/v1/ads?id=eq.'+ad.sid,{method:'DELETE'});
+    if(!r.ok){return false;}
+    await A.rmFiles((ad.imgs||[]).map(A.rel));return true;
+  };
+  A.save=function(ad,on){
+    if(!ad||!ad.sid||!A.sess){return;}
+    if(on){A.req('/rest/v1/saved',{method:'POST',json:{ad_id:ad.sid}});}else{A.req('/rest/v1/saved?ad_id=eq.'+ad.sid,{method:'DELETE'});}
+  };
+  A.report=function(ad,reason,details){
+    if(!ad||!ad.sid||!A.sess){return;}
+    A.req('/rest/v1/reports',{method:'POST',json:{ad_id:ad.sid,reason:String(reason||'سایر'),details:details?String(details).slice(0,500):null}});
+  };
+  A.deleteAccount=async function(){
+    var ps=[];ADS.forEach(function(a){if(a.mine){(a.imgs||[]).forEach(function(u){ps.push(A.rel(u));});}});
+    await A.rmFiles(ps);
+    var r=await A.req('/rest/v1/rpc/delete_my_account',{method:'POST',json:{}});
+    if(!r.ok){throw new Error(await msg(r));}
+  };
+  A.boot=async function(){
+    try{var sv=JSON.parse(localStorage.getItem('dvsess')||'null');if(sv&&sv.refresh_token&&sv.uid){A.sess=sv;}}catch(x){}
+    try{
+      if(A.sess&&!(await refresh())){A.sess=null;}
+      await A.loadAds();await A.loadBanners();await A.loadSettings();
+      if(A.sess){await A.loadMe();}
+    }catch(x){toast(faErr(x.message));}
+  };
+  A.rpc=async function(n,a){
+    var r=await A.req('/rest/v1/rpc/'+n,{method:'POST',json:a||{}});
+    if(!r.ok){throw new Error(await msg(r));}
+    var t=await r.text();return t?JSON.parse(t):null;
+  };
+  A.loadSettings=async function(){
+    var r=await A.req('/rest/v1/settings?select=key,value');if(!r.ok){return;}
+    (await r.json()).forEach(function(x){
+      if(x.key==='announcement'&&typeof x.value==='string'){SETTINGS.announcement=x.value.slice(0,200);}
+      if(x.key==='posting_enabled'){SETTINGS.posting_enabled=x.value!==false;}
+      if(x.key==='max_ads_per_day'&&typeof x.value==='number'){SETTINGS.max_ads_per_day=x.value;}
+    });
+  };
+  A.isAdmin=async function(){
+    if(!A.sess){return false;}
+    var r=await A.req('/rest/v1/admins?select=user_id');
+    return r.ok&&(await r.json()).length>0;
+  };
+  A.loadBanners=async function(){
+    var r=await A.req('/rest/v1/banners?select=slot,image_url,link,cta,ends_at');if(!r.ok){return;}
+    (await r.json()).forEach(function(x){
+      if(x.slot>=0&&x.slot<6&&safeSrc(x.image_url)){BANNERS[x.slot]=x.image_url;BINFO[x.slot]={link:x.link||'',cta:x.cta||'',end:x.ends_at?Date.parse(x.ends_at):0};}
+    });
+  };
+  A.saveBanner=async function(i,info){
+    if(info===null){
+      var rd=await A.req('/rest/v1/banners?slot=eq.'+i,{method:'DELETE'});
+      if(!rd.ok){throw new Error(await msg(rd));}BANNERS[i]=null;BINFO[i]=null;return;
+    }
+    var url=info.file?null:BANNERS[i],ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
+    if(info.file){
+      var path='slot'+i+'-'+Date.now().toString(36)+'.'+(ext[info.file.type]||'jpg');
+      var r1=await A.req('/storage/v1/object/banners/'+path,{method:'POST',body:info.file,headers:{'Content-Type':info.file.type||'image/jpeg','x-upsert':'false'}});
+      if(!r1.ok){throw new Error(await msg(r1));}
+      url=SB_URL+'/storage/v1/object/public/banners/'+path;
+    }
+    var r2=await A.req('/rest/v1/banners',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
+      json:{slot:i,image_url:url,link:info.link||null,cta:info.cta||null,ends_at:info.end?new Date(info.end).toISOString():null,updated_at:new Date().toISOString()}});
+    if(!r2.ok){throw new Error(await msg(r2));}
+    BANNERS[i]=url;BINFO[i]={link:info.link,cta:info.cta,end:info.end};
+  };
+  return A;
+})();
+
+async function submitServer(o){
+  var b=document.getElementById('f-go');if(b){b.disabled=true;}
+  toast('در حال ثبت آگهی…');
+  try{
+    await API.create(o);await API.loadAds();
+    PH=[];GEO=null;COND='';loc='all';filt=-1;sortMode='all';cur=0;anim=true;draw();toast('آگهی شما ثبت شد ✅');
+  }catch(x){toast(faErr(x.message));var b2=document.getElementById('f-go');if(b2){b2.disabled=false;}}
+}
+
+function loginStepEmail(){
+  document.getElementById('lbody').innerHTML='<p>برای ادامه، ایمیل و رمز عبور خود را وارد کنید</p>'+
+    '<input class="lin" id="l-mail" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="name@example.com">'+
+    '<input class="lin" id="l-pass" type="password" autocomplete="current-password" maxlength="64" placeholder="رمز عبور (حداقل ۸ حرف)">'+
+    '<label class="lchk" id="l-accw"><input type="checkbox" id="l-acc"><span>قوانین و حریم خصوصی را خوانده‌ام و می‌پذیرم. <button type="button" class="lnk" id="l-rules">مطالعهٔ قوانین</button></span></label>'+
+    '<div class="lerr" id="l-err"></div><button type="button" class="submit" id="l-in">ورود</button>'+
+    '<button type="button" class="lnk" id="l-up">حساب ندارم؛ ثبت‌نام (قوانین را تیک بزنید)</button>';
+}
+function finishLogin(){
+  var l=document.getElementById('login');if(l){l.classList.add('out');setTimeout(function(){l.remove();},300);}
+  MSUB='home';draw();
+  if(sheet.firstElementChild&&curK){openDetail(curK);}
+  var pf=PENDING;PENDING=null;if(pf){setTimeout(pf,320);}
+  toast('خوش آمدید 👋');
+}
+document.addEventListener('click',function(e){
+  if(!API.on){return;}
+  var bi=e.target.closest&&e.target.closest('#l-in,#l-up');
+  if(!bi){return;}
+  var up=bi.id==='l-up',mail=document.getElementById('l-mail').value.trim().toLowerCase(),pw=document.getElementById('l-pass').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){lerr('ایمیل را درست وارد کنید.','l-mail');return;}
+  if(pw.length<8){lerr('رمز عبور باید حداقل ۸ حرف باشد.','l-pass');return;}
+  if(up&&!document.getElementById('l-acc').checked){lerr('لطفاً قوانین را بپذیرید.','l-accw');return;}
+  bi.disabled=true;
+  (async function(){
+    try{
+      if(up){var ok=await API.signUp(mail,pw);if(!ok){lerr('ایمیل تأیید فرستاده شد؛ بعد از تأیید، وارد شوید.','l-mail');bi.disabled=false;return;}}
+      else{await API.signIn(mail,pw);}
+      await API.loadAds();await API.loadMe();finishLogin();
+    }catch(x){lerr(faErr(x.message),'l-mail');bi.disabled=false;}
+  })();
+});
+document.addEventListener('keydown',function(e){
+  if(API.on&&e.key==='Enter'&&(e.target.id==='l-pass'||e.target.id==='l-mail')){var b=document.getElementById('l-in');if(b){b.click();}}
+});
+sheet.addEventListener('click',function(e){
+  if(API.on&&USER&&e.target.closest('#d-chat')){e.stopImmediatePropagation();e.preventDefault();toast('چت به‌زودی فعال می‌شود');}
+},true);
+if(API.on){
+  USER=null;ADS=[];CHATS=[];
+  try{localStorage.removeItem('dvuser');}catch(x){}
+  ABOUT='<p class="ptxt" style="padding:0">نسخهٔ آزمایشی ۰٫۲. آگهی‌ها در سرور ذخیره می‌شوند. چت و برخی بخش‌ها هنوز در حال ساخت است.</p>';
+  API.boot().then(function(){draw();});
+}
+
+/* ===== ویرایش تبلیغ‌های اسلایدر (مدیر): عکس، لینک، متن دکمه، مدت نمایش ===== */
+function openBanner(i){
+  var b=document.querySelector('.body'),f=BINFO[i]||{};if(b.querySelector('#bpop')){return;}
+  BFILE=null;
+  b.insertAdjacentHTML('beforeend','<div class="popbg" id="bpop" data-i="'+i+'"><div class="pop"><b>ویرایش تبلیغ '+fa(i+1)+'</b>'+
+    '<label class="fld">عکس یا گیف<input type="file" id="b-file" accept="image/jpeg,image/png,image/webp,image/gif"></label>'+
+    '<label class="fld">لینک (اختیاری)<input class="lin" id="b-link" maxlength="300" placeholder="https://..." value="'+esc(f.link||'')+'"></label>'+
+    '<label class="fld">متن دکمه (اختیاری)<input class="lin" style="direction:rtl" id="b-cta" maxlength="20" value="'+esc(f.cta||'')+'"></label>'+
+    '<label class="fld">مدت نمایش<select id="b-dur">'+(f.end?'<option value="-2" selected>حفظ مدت فعلی ('+bLeft(f)+')</option>':'')+
+    '<option value="0"'+(f.end?'':' selected')+'>بدون محدودیت</option><option value="1">۱ روز</option><option value="3">۳ روز</option><option value="7">۷ روز</option><option value="14">۱۴ روز</option><option value="30">۳۰ روز</option><option value="-1">تا تاریخ دلخواه</option></select></label>'+
+    '<input class="lin" type="date" id="b-date" style="display:none">'+
+    '<div class="pbtns"><button type="button" class="pcall" id="b-ok">ذخیره</button><button type="button" class="pclose" id="b-del">حذف تبلیغ</button><button type="button" class="pclose" id="b-x">بستن</button></div></div></div>');
+}
+async function saveBanner(i,info){
+  var p=document.getElementById('bpop');
+  try{
+    if(API.on){await API.saveBanner(i,info);}
+    else if(info===null){BANNERS[i]=null;BINFO[i]=null;}
+    else{if(info.file){BANNERS[i]=URL.createObjectURL(info.file);}BINFO[i]={link:info.link,cta:info.cta,end:info.end};}
+    if(p){p.remove();}BFILE=null;
+    var sl=document.getElementById('sl');if(sl){sl.innerHTML=sliderHTML();}
+    toast(info?'تبلیغ ذخیره شد':'تبلیغ حذف شد');if(document.getElementById('admp')&&ADMP.tab==='ban'){admTab('ban');}
+  }catch(x){toast(faErr(x.message));}
+}
+view.addEventListener('click',function(e){
+  var be=e.target.closest('[data-be]');
+  if(be&&ADMIN){e.preventDefault();openBanner(+be.dataset.be);return;}
+  var lk=e.target.closest('[data-link]');
+  if(lk&&!ADMIN&&/^https?:\/\//.test(lk.dataset.link)){window.open(lk.dataset.link,'_blank','noopener,noreferrer');}
+});
+document.querySelector('.body').addEventListener('change',function(e){
+  if(e.target.id==='b-dur'){document.getElementById('b-date').style.display=e.target.value==='-1'?'block':'none';}
+  if(e.target.id==='b-file'&&e.target.files[0]){BFILE=e.target.files[0];toast('عکس انتخاب شد');}
+});
+document.querySelector('.body').addEventListener('click',function(e){
+  var t=e.target,p=document.getElementById('bpop');if(!p){return;}
+  if(t.id==='b-x'||t.id==='bpop'){p.remove();return;}
+  var i=+p.dataset.i;
+  if(t.id==='b-del'){saveBanner(i,null);return;}
+  if(t.id!=='b-ok'){return;}
+  var link=document.getElementById('b-link').value.trim(),cta=document.getElementById('b-cta').value.trim(),dur=+document.getElementById('b-dur').value,end=0;
+  if(link&&!/^https?:\/\/[^\s]{3,}$/.test(link)){showErr('لینک باید با https:// شروع شود.','b-link');return;}
+  if(dur>0){end=Date.now()+dur*864e5;}
+  if(dur===-2){end=(BINFO[i]||{}).end||0;}
+  if(dur===-1){var dv=document.getElementById('b-date').value;end=dv?new Date(dv+'T23:59:59').getTime():0;if(!end||end<Date.now()){showErr('تاریخ باید در آینده باشد.','b-date');return;}}
+  if(!BFILE&&!bOn(i)){showErr('اول یک عکس انتخاب کنید.','b-file');return;}
+  saveBanner(i,{link:link,cta:cta,end:end,file:BFILE});
+});
+// مدیر در حالت سرور: باید حساب مدیر باشد (کنترل واقعی در دیتابیس انجام می‌شود)
+(function(){
+  var old=askAdmin;
+  askAdmin=function(){
+    if(!API.on){old();return;}
+    API.isAdmin().then(function(ok){if(ok){setAdmin(true);}else{toast(USER?'این حساب مدیر نیست':'ابتدا با حساب مدیر وارد شوید');}});
+  };
+})();
+
+/* ===== پنل مدیریت ===== */
+var IS_ADMIN=false,SETTINGS={announcement:'',posting_enabled:true,max_ads_per_day:10};
+var ATABS=[['dash','📊 داشبورد'],['ads','📋 آگهی‌ها'],['rep','🚩 گزارش‌ها'],['usr','👥 کاربران'],['ban','🖼 تبلیغ‌ها'],['set','⚙️ تنظیمات'],['adm','🛡 مدیران'],['log','🕘 تاریخچه']];
+var ADMP={tab:'dash',q:'',st:'all',off:0,rows:[],more:false};
+var ALOG={show_ad:'نمایش آگهی',hide_ad:'مخفی کردن آگهی',delete_ad:'حذف آگهی',dismiss_report:'رد گزارش',block_user:'مسدود کردن کاربر',unblock_user:'آزاد کردن کاربر',delete_user:'حذف کاربر',add_admin:'افزودن مدیر',remove_admin:'حذف مدیر',set_announcement:'تغییر اعلان',set_posting_enabled:'تغییر وضعیت ثبت آگهی',set_max_ads_per_day:'تغییر سقف روزانه'};
+function adDate(s){try{return new Date(s).toLocaleDateString('fa-AF-u-ca-persian');}catch(x){return String(s).slice(0,10);}}
+function openAdmin(){
+  var b=document.querySelector('.body');if(b.querySelector('#admp')){return;}
+  b.insertAdjacentHTML('beforeend','<div class="admp" id="admp"><div class="sh"><button type="button" class="back" id="ad-x" aria-label="بازگشت">'+arrow+'</button><b>پنل مدیریت</b></div><div class="atabs" id="ad-tabs"></div><div class="abody" id="ad-body"></div></div>');
+  admTab('dash');
+}
+function aBars(a,lab){
+  var m=Math.max.apply(null,a.map(function(x){return x.n;}).concat([1]));
+  return a.map(function(x){return '<div class="abar"><span style="width:84px;flex:none">'+esc(lab(x.k))+'</span><i style="width:'+Math.round(x.n/m*55)+'%"></i><span>'+fa(x.n)+'</span></div>';}).join('')||'<small>هنوز داده‌ای نیست</small>';
+}
+function aStat(l,n){return '<div><b>'+fa(n)+'</b>'+l+'</div>';}
+function aAdCard(x){
+  return '<div class="acard"><b>'+esc(x.title)+'</b><small>'+esc(x.city)+' · '+money(x.price)+' افغانی · '+adDate(x.created_at)+'</small><small>'+esc(x.email||'—')+' · '+esc(x.tel)+'</small>'+
+    '<small>'+esc((x.description||'').slice(0,160))+'</small><div class="arow"><span class="atag">'+(x.active?'فعال':'مخفی')+'</span>'+(x.reports?'<span class="atag">'+fa(x.reports)+' گزارش</span>':'')+'<span class="atag">'+fa((x.images||[]).length)+' عکس</span></div>'+
+    '<div class="arow"><button type="button" data-ac="'+(x.active?'hide':'show')+'" data-id="'+x.id+'">'+(x.active?'مخفی کردن':'نمایش دادن')+'</button><button type="button" class="dn" data-ac="del" data-id="'+x.id+'">حذف</button></div></div>';
+}
+async function admRender(t){
+  var h='',pg;
+  if(t==='dash'){
+    var d=await API.rpc('admin_stats');
+    return '<div class="astat">'+aStat('کل آگهی‌ها',d.ads_total)+aStat('آگهی فعال',d.ads_active)+aStat('آگهی مخفی',d.ads_hidden)+aStat('آگهی ۲۴ ساعت اخیر',d.ads_today)+
+      aStat('کل کاربران',d.users_total)+aStat('کاربر جدید امروز',d.users_today)+aStat('کاربر مسدود',d.users_blocked)+aStat('گزارش‌ها',d.reports_total)+'</div>'+
+      '<div class="acard"><b>آگهی‌های ۷ روز اخیر</b>'+aBars(d.last7,function(k){return k;})+'</div>'+
+      '<div class="acard"><b>بر اساس دسته</b>'+aBars(d.by_category,function(k){return (cats[k]||{n:'؟'}).n;})+'</div>'+
+      '<div class="acard"><b>بر اساس شهر</b>'+aBars(d.by_city,function(k){return k;})+'</div>';
+  }
+  if(t==='ads'){
+    pg=await API.rpc('admin_list_ads',{q:ADMP.q,st:ADMP.st,lim:30,off:ADMP.off});ADMP.rows=ADMP.rows.concat(pg);ADMP.more=pg.length===30;
+    return '<input id="a-q" placeholder="جستجو: عنوان، شماره یا ایمیل" maxlength="60" value="'+esc(ADMP.q)+'"><select id="a-st">'+
+      [['all','همهٔ آگهی‌ها'],['active','فقط فعال'],['hidden','فقط مخفی'],['reported','گزارش‌شده']].map(function(o){return '<option value="'+o[0]+'"'+(ADMP.st===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+
+      '</select><button type="button" class="submit" id="a-go">جستجو</button>'+(ADMP.rows.length?ADMP.rows.map(aAdCard).join(''):'<div class="soon">آگهی‌ای پیدا نشد.</div>')+(ADMP.more?'<button type="button" class="submit" id="a-more">نمایش بیشتر</button>':'');
+  }
+  if(t==='rep'){
+    pg=await API.rpc('admin_list_reports',{lim:30,off:ADMP.off});ADMP.rows=ADMP.rows.concat(pg);ADMP.more=pg.length===30;
+    h=ADMP.rows.map(function(x){
+      return '<div class="acard"><b>'+esc(x.reason)+'</b><small>'+esc(x.details||'بدون توضیح')+'</small><small>آگهی: '+esc(x.ad_title||'(حذف شده)')+(x.ad_active===false?' · مخفی':'')+'</small><small>گزارش‌دهنده: '+esc(x.reporter||'—')+' · '+adDate(x.created_at)+'</small>'+
+        '<div class="arow"><button type="button" data-ac="rdis" data-id="'+x.id+'">رد گزارش</button>'+(x.ad_title!==null&&x.ad_title!==undefined?'<button type="button" data-ac="hide" data-id="'+x.ad_id+'">مخفی کردن آگهی</button><button type="button" class="dn" data-ac="del" data-id="'+x.ad_id+'">حذف آگهی</button>':'')+'</div></div>';
+    }).join('');
+    return (h||'<div class="soon">گزارشی وجود ندارد 🎉</div>')+(ADMP.more?'<button type="button" class="submit" id="a-more">نمایش بیشتر</button>':'');
+  }
+  if(t==='usr'){
+    pg=await API.rpc('admin_list_users',{q:ADMP.q,lim:30,off:ADMP.off});ADMP.rows=ADMP.rows.concat(pg);ADMP.more=pg.length===30;
+    return '<input id="u-q" placeholder="جستجو: نام یا ایمیل" maxlength="60" value="'+esc(ADMP.q)+'"><button type="button" class="submit" id="u-go">جستجو</button>'+
+      ADMP.rows.map(function(x){
+        return '<div class="acard"><b>'+esc(x.name||'—')+'</b><small>'+esc(x.email||'—')+' · '+esc(x.city||'بدون شهر')+'</small><small>عضویت: '+adDate(x.created_at)+' · '+fa(x.ads)+' آگهی</small>'+
+          '<div class="arow">'+(x.blocked?'<span class="atag">مسدود</span>':'')+(x.is_admin?'<span class="atag">مدیر</span>':'')+'</div>'+
+          (x.is_admin?'':'<div class="arow"><button type="button" data-ac="'+(x.blocked?'unb':'blk')+'" data-id="'+x.id+'">'+(x.blocked?'آزاد کردن':'مسدود کردن')+'</button><button type="button" class="dn" data-ac="udel" data-id="'+x.id+'">حذف کاربر</button></div>')+'</div>';
+      }).join('')+(ADMP.more?'<button type="button" class="submit" id="a-more">نمایش بیشتر</button>':'');
+  }
+  if(t==='ban'){
+    return [0,1,2,3,4,5].map(function(i){
+      var f=BINFO[i]||{};
+      return '<div class="acard"><b>تبلیغ '+fa(i+1)+'</b><small>'+(bOn(i)?'فعال · '+bLeft(f)+(f.link?' · لینک‌دار':''):(BANNERS[i]?'منقضی شده':'خالی (تبلیغ نمونه نمایش داده می‌شود)'))+'</small><button type="button" data-ac="bed" data-id="'+i+'">ویرایش</button></div>';
+    }).join('');
+  }
+  if(t==='set'){
+    await API.loadSettings();
+    return '<div class="acard"><b>اعلان سراسری (بالای صفحهٔ اصلی)</b><input id="s-ann" maxlength="200" placeholder="خالی = بدون اعلان" value="'+esc(SETTINGS.announcement)+'"><button type="button" class="submit" data-ac="sann">ذخیرهٔ اعلان</button></div>'+
+      '<div class="acard"><b>ثبت آگهی جدید</b><small>'+(SETTINGS.posting_enabled?'الآن روشن است':'الآن خاموش است')+'</small><button type="button" data-ac="spost">'+(SETTINGS.posting_enabled?'خاموش کردن ثبت آگهی':'روشن کردن ثبت آگهی')+'</button></div>'+
+      '<div class="acard"><b>حداکثر آگهی هر کاربر در روز</b><input id="s-max" type="number" min="1" max="50" value="'+esc(SETTINGS.max_ads_per_day)+'"><button type="button" class="submit" data-ac="smax">ذخیره</button></div>';
+  }
+  if(t==='adm'){
+    pg=await API.rpc('admin_list_admins');
+    return '<div class="acard"><b>افزودن مدیر</b><small>کاربر باید قبلاً در برنامه ثبت‌نام کرده باشد.</small><input id="m-mail" type="email" dir="ltr" placeholder="ایمیل کاربر" maxlength="80"><button type="button" class="submit" data-ac="madd">افزودن مدیر</button></div>'+
+      pg.map(function(x){return '<div class="acard"><b dir="ltr">'+esc(x.email||'—')+'</b>'+(USER&&x.id===USER.id?'<small>شما</small>':'<button type="button" data-ac="mrm" data-id="'+x.id+'">حذف از مدیران</button>')+'</div>';}).join('');
+  }
+  pg=await API.rpc('admin_list_log',{lim:60});
+  return pg.map(function(x){return '<div class="acard"><b>'+esc(ALOG[x.action]||x.action)+'</b><small>'+esc(x.admin_email||'—')+' · '+adDate(x.created_at)+'</small><small dir="ltr">'+esc(x.target||'')+'</small></div>';}).join('')||'<div class="soon">هنوز کاری ثبت نشده.</div>';
+}
+async function admTab(t,more){
+  ADMP.tab=t;if(!more){ADMP.off=0;ADMP.rows=[];}
+  var tabs=document.getElementById('ad-tabs'),body=document.getElementById('ad-body');if(!tabs||!body){return;}
+  tabs.innerHTML=ATABS.map(function(x){return '<button type="button" data-at="'+x[0]+'" class="'+(x[0]===t?'on':'')+'">'+x[1]+'</button>';}).join('');
+  if(!more){body.innerHTML='<div class="soon">در حال بارگذاری…</div>';}
+  try{var h=await admRender(t);if(ADMP.tab===t){body.innerHTML=h;}}
+  catch(x){body.innerHTML='<div class="soon">'+esc(faErr(x.message))+'</div>';}
+}
+document.querySelector('.body').addEventListener('click',async function(e){
+  var p=document.getElementById('admp');if(!p||!p.contains(e.target)){return;}
+  var t=e.target.closest('button');if(!t){return;}
+  if(t.id==='ad-x'){p.remove();return;}
+  if(t.dataset.at){ADMP.q='';ADMP.st='all';admTab(t.dataset.at);return;}
+  if(t.id==='a-go'){ADMP.q=document.getElementById('a-q').value.trim();ADMP.st=document.getElementById('a-st').value;admTab('ads');return;}
+  if(t.id==='u-go'){ADMP.q=document.getElementById('u-q').value.trim();admTab('usr');return;}
+  if(t.id==='a-more'){ADMP.off+=30;admTab(ADMP.tab,true);return;}
+  var ac=t.dataset.ac,id=t.dataset.id;if(!ac){return;}
+  try{
+    if(ac==='hide'||ac==='show'){await API.rpc('admin_set_ad_active',{p_id:+id,p_active:ac==='show'});}
+    else if(ac==='del'){if(!window.confirm('این آگهی برای همیشه حذف شود؟')){return;}await API.rmFiles(await API.rpc('admin_delete_ad',{p_id:+id})||[]);}
+    else if(ac==='rdis'){await API.rpc('admin_dismiss_report',{p_id:+id});}
+    else if(ac==='blk'||ac==='unb'){if(ac==='blk'&&!window.confirm('این کاربر مسدود شود؟ آگهی‌هایش مخفی می‌شود.')){return;}await API.rpc('admin_set_blocked',{p_uid:id,p_blocked:ac==='blk'});}
+    else if(ac==='udel'){if(!window.confirm('کاربر و همهٔ آگهی‌هایش برای همیشه حذف شود؟')){return;}await API.rmFiles(await API.rpc('admin_delete_user',{p_uid:id})||[]);}
+    else if(ac==='bed'){openBanner(+id);return;}
+    else if(ac==='sann'){await API.rpc('admin_set_setting',{p_key:'announcement',p_value:document.getElementById('s-ann').value.trim()});}
+    else if(ac==='spost'){await API.rpc('admin_set_setting',{p_key:'posting_enabled',p_value:!SETTINGS.posting_enabled});}
+    else if(ac==='smax'){await API.rpc('admin_set_setting',{p_key:'max_ads_per_day',p_value:+document.getElementById('s-max').value});}
+    else if(ac==='madd'){await API.rpc('admin_add_admin',{p_email:document.getElementById('m-mail').value.trim()});}
+    else if(ac==='mrm'){if(!window.confirm('این مدیر حذف شود؟')){return;}await API.rpc('admin_remove_admin',{p_uid:id});}
+    toast('انجام شد ✅');
+    if(ac==='sann'||ac==='spost'||ac==='smax'){await API.loadSettings();var sl=document.getElementById('sl');if(sl){sl.innerHTML=sliderHTML();}}
+    admTab(ADMP.tab);
+  }catch(x){toast(faErr(x.message));}
+});
+draw();
+</script>
+</body>
+</html>
